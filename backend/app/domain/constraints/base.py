@@ -23,6 +23,14 @@ class CheckContext:
     settings: dict = field(default_factory=dict)
     budget: Decimal | None = None
 
+    @property
+    def serving_ratio(self) -> Decimal:
+        """预算与采购共用同一份量比例，旧配置缺少人数时按原配方。"""
+        people = self.settings.get("people")
+        if not people:
+            return Decimal("1")
+        return Decimal(str(people)) / Decimal(str(self.settings.get("baseServings") or 2))
+
 
 @dataclass(frozen=True, slots=True)
 class ConstraintResult:

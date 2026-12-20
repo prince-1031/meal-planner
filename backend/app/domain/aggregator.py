@@ -5,7 +5,7 @@
 - 按“食材 + 维度”分桶（计数按具体单位分桶，避免“个”和“根”被合并）；
 - 桶内换算到基准单位求和；
 - 重量/容量 ≥1000 进位到 kg/L；
-- 最终数量四舍五入为整数；
+- 先在克、毫升等基准单位上取整，再换算展示单位；
 - 按超市分区与名称排序。
 """
 
@@ -35,11 +35,12 @@ def round_amount(amount: Decimal) -> Decimal:
 
 
 def _display(base: Decimal, dimension: Dimension, unit_id: str) -> tuple[Decimal, str]:
+    rounded = round_amount(base)
     if dimension is Dimension.WEIGHT:
-        return (round_amount(base / 1000), "kg") if base >= 1000 else (round_amount(base), "g")
+        return (rounded / 1000, "kg") if rounded >= 1000 else (rounded, "g")
     if dimension is Dimension.VOLUME:
-        return (round_amount(base / 1000), "l") if base >= 1000 else (round_amount(base), "ml")
-    return round_amount(base), unit_id
+        return (rounded / 1000, "l") if rounded >= 1000 else (rounded, "ml")
+    return rounded, unit_id
 
 
 def build(

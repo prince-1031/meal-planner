@@ -11,7 +11,6 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.domain.aggregator import build as aggregate
-from app.domain.aggregator import round_amount
 from app.domain.errors import NotFoundError, StateError
 from app.domain.units import get_unit
 from app.models import ShoppingItem, ShoppingList
@@ -44,16 +43,11 @@ def generate(session: Session) -> ShoppingList:
         )
 
     context = constraint_service.build_context(session)
-    people = context.settings.get("people")
-    base_servings = context.settings.get("baseServings", 2) or 2
-    servings = Decimal("1")
-    if people:
-        servings = Decimal(str(people)) / Decimal(str(base_servings))
     items = aggregate(
         mapping.domain_menu(menu),
         context.recipes,
         context.ingredients,
-        servings=servings,
+        servings=context.serving_ratio,
     )
 
     for old in session.scalars(select(ShoppingList)).all():
@@ -93,7 +87,7 @@ def to_out(row: ShoppingList) -> ShoppingListOut:
                 ingredient_id=item.ingredient_id,
                 name=item.name,
                 zone=item.zone,
-                amount=round_amount(item.amount),
+                amount=Decimal(_amount_text(item.amount)),
                 unit=item.unit,
                 sources=list(item.sources or []),
             )
@@ -103,7 +97,7 @@ def to_out(row: ShoppingList) -> ShoppingListOut:
 
 
 def _amount_text(amount: Decimal) -> str:
-    return format(round_amount(amount), "f")
+    return format(amount.normalize(), "f")
 
 
 def _unit_symbol(unit_id: str) -> str:

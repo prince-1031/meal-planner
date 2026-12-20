@@ -25,7 +25,7 @@ def recipe_cost(recipe: Recipe, context: CheckContext) -> Decimal:
             continue
         amount = quantity.to_base() / default.factor
         total += amount * ingredient.price
-    return total
+    return total * context.serving_ratio
 
 
 class BudgetConstraint:

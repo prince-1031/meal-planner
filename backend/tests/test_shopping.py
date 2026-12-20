@@ -183,3 +183,32 @@ def test_editing_menu_invalidates_list(client: TestClient) -> None:
     exported = client.get("/api/shopping/export", params={"format": "csv"})
     assert exported.status_code == 409
     assert exported.json()["error"]["code"] == "E_STATE"
+
+
+def test_large_quantities_keep_base_unit_precision() -> None:
+    ingredients = {
+        "rice": ing("rice", "米", "主食", "g"),
+        "oil": ing("oil", "油", "调料", "ml"),
+    }
+    recipes = {"r": recipe("r", "示例", [
+        ("rice", "0.7", "kg"), ("rice", "700", "g"),
+        ("oil", "1", "l"), ("oil", "501", "ml"),
+    ])}
+    menu = WeeklyMenu(id="m", start_date=MONDAY, meals=(Meal(MONDAY, "lunch", "r"),))
+    assert {(i.unit_id, i.amount) for i in build(menu, recipes, ingredients)} == {
+        ("kg", Decimal("1.4")), ("l", Decimal("1.501"))
+    }
+
+
+def test_fractional_amount_survives_reload_and_exports(client: TestClient, monkeypatch) -> None:
+    from app.domain.aggregator import AggregatedItem
+    from app.services import shopping_service
+
+    _confirmed_menu(client)
+    item = AggregatedItem("rice", "米", "主食", Decimal("1.4"), "kg", ("米饭",))
+    monkeypatch.setattr(shopping_service, "aggregate", lambda *args, **kwargs: [item])
+    created = client.post("/api/shopping/generate")
+    assert created.status_code == 200
+    assert client.get("/api/shopping").json()["items"][0]["amount"] == "1.4"
+    assert "米,1.4,kg" in client.get("/api/shopping/export?format=csv").text
+    assert "米 1.4 kg" in client.get("/api/shopping/export?format=txt").text

@@ -14,7 +14,7 @@ from app.schemas import CamelModel
 class GenerateIn(CamelModel):
     start_date: date
     days: int = Field(default=7, ge=1, le=14)
-    budget: Decimal | None = None
+    budget: Decimal | None = Field(default=None, gt=0, allow_inf_nan=False)
     seed: int | None = None
     attempts: int = Field(default=300, ge=10, le=2000)
     candidates: int = Field(default=3, ge=1, le=5)

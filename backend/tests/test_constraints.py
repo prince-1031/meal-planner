@@ -110,6 +110,30 @@ def test_budget_flags_overspend() -> None:
     assert "超出预算" in result.reasons[0]
 
 
+def test_budget_and_shopping_use_same_serving_ratio() -> None:
+    from app.domain.aggregator import build
+    from app.domain.constraints.soft import recipe_cost
+
+    rice = Ingredient("rice", "米", "主食", "g", Decimal("0.01"))
+    dish = make_recipe("r", "米饭", items=[("rice", "400", "g")])
+    menu = make_menu([(MONDAY, "lunch", "r")])
+    ctx = CheckContext(
+        recipes={"r": dish}, ingredients={"rice": rice},
+        settings={"people": 4, "baseServings": 2}, budget=Decimal("6"),
+    )
+    assert build(menu, ctx.recipes, ctx.ingredients, ctx.serving_ratio)[0].amount == 800
+    assert recipe_cost(dish, ctx) == Decimal("8")
+    assert BudgetConstraint().check(menu, ctx).score < 100
+
+
+def test_reject_nonpositive_budgets(client: TestClient) -> None:
+    for invalid in ("0", "-1", "NaN", "Infinity"):
+        response = client.post("/api/menu/generate", json={
+            "startDate": "2026-10-19", "budget": invalid,
+        })
+        assert response.status_code == 422
+
+
 def test_taste_variety_penalises_three_in_a_row() -> None:
     recipes = {f"r{i}": make_recipe(f"r{i}", f"辣菜{i}", tags=["辣"]) for i in range(3)}
     menu = make_menu(

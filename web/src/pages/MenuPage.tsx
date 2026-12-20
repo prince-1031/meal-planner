@@ -73,6 +73,8 @@ export default function MenuPage() {
   const navigate = useNavigate();
   const [generateOpen, setGenerateOpen] = useState(false);
   const [params, setParams] = useState({ startDate: today(), budget: "", seed: "" });
+  const budget = params.budget.trim();
+  const invalidBudget = budget !== "" && (!Number.isFinite(Number(budget)) || Number(budget) <= 0);
   const [generated, setGenerated] = useState<GenerateResult | null>(null);
   const [preview, setPreview] = useState<Candidate | null>(null);
   const [replaceTarget, setReplaceTarget] = useState<Meal | null>(null);
@@ -82,7 +84,7 @@ export default function MenuPage() {
     () =>
       api.post<GenerateResult>("/api/menu/generate", {
         startDate: params.startDate,
-        budget: params.budget || null,
+        budget: budget || null,
         seed: params.seed ? Number(params.seed) : null,
       }),
     { success: "已生成候选菜单", onDone: (result) => setGenerated(result) },
@@ -443,7 +445,7 @@ export default function MenuPage() {
             <Button
               variant="secondary"
               onClick={() => generate.mutate(undefined)}
-              disabled={generate.isPending}
+                disabled={generate.isPending || invalidBudget}
             >
               <RefreshCw size={15} /> {generated ? "重新生成" : "开始生成"}
             </Button>
@@ -462,9 +464,12 @@ export default function MenuPage() {
             <Field label="预算（元，可空）">
               <Input
                 placeholder="200"
+                inputMode="decimal"
+                aria-invalid={invalidBudget}
                 value={params.budget}
                 onChange={(event) => setParams({ ...params, budget: event.target.value })}
               />
+              {invalidBudget && <span role="alert" className="text-xs text-red-700">预算请填正数，或留空</span>}
             </Field>
             <Field label="随机种子（可空）">
               <Input

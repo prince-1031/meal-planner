@@ -85,6 +85,8 @@ export default function MenuPage() {
       api.post<GenerateResult>("/api/menu/generate", {
         startDate: params.startDate,
         budget: budget || null,
+        attempts: data?.settings.generator?.attempts,
+        candidates: data?.settings.generator?.candidates,
         seed: params.seed ? Number(params.seed) : null,
       }),
     { success: "已生成候选菜单", onDone: (result) => setGenerated(result) },

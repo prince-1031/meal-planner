@@ -1,13 +1,4 @@
-/**
- * 渲染冒烟：用 mock 数据把 7 个页面各渲染一次，专门抓运行时错误
- * （hook 顺序、undefined 访问、组件导入错误）。
- *
- * 构建并运行：
- *   node_modules\@esbuild\win32-x64\esbuild.exe scripts/render-check.tsx ^
- *     --bundle --platform=node --format=esm --jsx=automatic ^
- *     --alias:@=./src --outfile=.build-tmp/render-check.mjs
- *   node .build-tmp/render-check.mjs
- */
+// Run with npm run check:pages. This checks the initial render, not browser interactions.
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import fs from "node:fs";
 import { renderToString } from "react-dom/server";
@@ -108,20 +99,22 @@ const shopping = {
   ],
 };
 
-const routes = [
-  "/menu",
-  "/recipes",
-  "/shopping",
-  "/plans",
-  "/ingredients",
-  "/members",
-  "/settings",
-];
+const routes = {
+  "/pick": "几个人吃？",
+  "/menu": "本周菜单",
+  "/assistant": "食单小助手",
+  "/recipes": "菜谱库",
+  "/shopping": "采购清单",
+  "/plans": "方案",
+  "/ingredients": "食材库",
+  "/members": "成员与忌口",
+  "/settings": "设置",
+};
 
 let failed = 0;
 const rendered = new Map<string, string>();
 
-for (const route of routes) {
+for (const [route, expected] of Object.entries(routes)) {
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   queryClient.setQueryData(["bootstrap"], bootstrap);
   queryClient.setQueryData(["shopping"], shopping);
@@ -137,6 +130,11 @@ for (const route of routes) {
     if (!html.includes("一周食单")) {
       throw new Error("页面没有渲染出应用外壳");
     }
+    const heading = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1]
+      .replace(/<[^>]*>/g, "").trim();
+    if (heading !== expected) {
+      throw new Error('预期标题「' + expected + '」，实际为「' + (heading ?? '无标题') + '」');
+    }
     rendered.set(route, html);
     console.log(`OK   ${route}  (${html.length} 字符)`);
   } catch (error) {
@@ -149,9 +147,10 @@ if (failed > 0) {
   console.error(`\n${failed} 个页面渲染失败`);
   process.exit(1);
 }
-console.log("\n七个页面全部渲染通过。");
+console.log(rendered.size + " 个页面的标题与路由匹配。");
 
-// 额外产出静态预览：CSS 直接内联，避免 file:// 下外部资源被拦截
+// 静态预览需已有构建产物，默认只做断言，避免覆盖本机预览。
+if (process.env.WRITE_PREVIEW !== "1") process.exit(0);
 try {
   const asset = fs
     .readdirSync("dist/assets")

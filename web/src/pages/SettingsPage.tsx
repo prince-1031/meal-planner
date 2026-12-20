@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { RotateCcw, Save } from "lucide-react";
 import { api } from "@/api/client";
 import { useAction, useBootstrap } from "@/api/queries";
@@ -15,19 +15,22 @@ import {
 
 export default function SettingsPage() {
   const { data, isLoading } = useBootstrap();
-  const [form, setForm] = useState<Settings | null>(null);
+  const [draft, setForm] = useState<Settings | null>(null);
   const [resetOpen, setResetOpen] = useState(false);
 
-  useEffect(() => {
-    if (data?.settings && !form) setForm({ ...data.settings, people: data.settings.people ?? 2 });
-  }, [data, form]);
+  const form = draft ?? data?.settings;
+  const attempts = form?.generator?.attempts ?? 300;
+  const invalidAttempts = !Number.isInteger(attempts) || attempts < 10 || attempts > 2000;
 
   const save = useAction((payload: Settings) => api.put("/api/settings", payload), {
     success: "设置已保存",
   });
   const reset = useAction(() => api.post("/api/system/reset"), {
     success: "已恢复示例数据",
-    onDone: () => setResetOpen(false),
+    onDone: () => {
+      setForm(null);
+      setResetOpen(false);
+    },
   });
 
   if (isLoading || !form) return <Spinner label="正在加载设置…" />;
@@ -41,7 +44,7 @@ export default function SettingsPage() {
         title="设置"
         description="改完记得保存；软约束权重越大，排菜时越看重它"
         actions={
-          <Button onClick={() => save.mutate(form)} disabled={save.isPending}>
+          <Button onClick={() => save.mutate(form)} disabled={save.isPending || invalidAttempts}>
             <Save size={16} /> 保存设置
           </Button>
         }
@@ -72,11 +75,13 @@ export default function SettingsPage() {
                 }
               />
             </Field>
-            <Field label="生成尝试次数" hint="越大越容易出解，也越慢">
+            <Field label="生成尝试次数" hint="允许 10 至 2000 次。更多尝试会增加生成耗时">
               <Input
                 type="number"
                 min={10}
-                value={form.generator?.attempts ?? 300}
+                max={2000}
+                aria-invalid={invalidAttempts}
+                value={attempts}
                 onChange={(event) =>
                   setForm({
                     ...form,
@@ -84,6 +89,7 @@ export default function SettingsPage() {
                   })
                 }
               />
+              {invalidAttempts && <span role="alert" className="text-xs text-red-700">请填写 10 至 2000 之间的整数</span>}
             </Field>
           </div>
         </Card>

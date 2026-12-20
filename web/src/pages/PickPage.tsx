@@ -77,11 +77,11 @@ export default function PickPage() {
 
   const [mode, setMode] = useState<Mode | null>(null);
   const [slot, setSlot] = useState<Slot>(targetSlot === "lunch" ? "lunch" : "dinner");
-  const [activeDate, setActiveDate] = useState<string | null>(targetDate);
+  const [selectedDate, setActiveDate] = useState<string | null>(targetDate);
   const [targetOpen, setTargetOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("全部");
-  const [people, setPeople] = useState(2);
+  const [people, setPeople] = useState(settings?.people ?? 2);
   const [peopleConfirmed, setPeopleConfirmed] = useState(Boolean(targetDate));
   const [fullPrompt, setFullPrompt] = useState<Recipe | null>(null);
   const [suggestionRound, setSuggestionRound] = useState(0);
@@ -100,13 +100,11 @@ export default function PickPage() {
     return unique.sort();
   }, [menu]);
 
-  useEffect(() => {
-    if (days.length === 0) return;
-    setActiveDate((current) => {
-      if (current && days.includes(current)) return current;
-      return days.includes(isoToday()) ? isoToday() : days[0];
-    });
-  }, [days]);
+  // 数据已经就绪时，直接显示有效餐次，避免首屏闪过「还没有菜单」。
+  const today = isoToday();
+  const activeDate = selectedDate && days.includes(selectedDate)
+    ? selectedDate
+    : days.includes(today) ? today : days[0];
   const recipeById = useMemo(
     () => new Map(recipes.map((recipe) => [recipe.id, recipe])),
     [recipes],

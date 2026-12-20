@@ -1,21 +1,43 @@
-# 一周食单（Meal Week）
+# 一周食单 · 家庭菜单与采购清单
 
-菜谱 → 一周菜单 → 采购清单。前后端分离：React 前端 + FastAPI 后端。
+周一晚餐已经定了番茄炒蛋，临时把工作日晚餐的做饭时间从半小时缩短到十分钟，剩下几天怎么排？
 
-## 预算与采购
+一周食单把「已经定好的菜」和「可以调整的餐次」分开处理。锁定项与新规则冲突时，先告诉用户哪一餐需要调整。菜单确认后，采购清单按超市分区汇总，同一项食材可以追溯到用它的菜。
 
-菜单评分与清单生成共用用餐人数和菜谱基准份数的比例。预算可留空，填写时必须为正数。没有价格的食材不计入估算，预算评分仅供选菜参考。
+[本地运行](#本地运行) · [排餐算法](backend/app/domain/generator.py) · [菜单状态](backend/app/services/menu_service.py) · [采购汇总](backend/app/domain/aggregator.py) · [部署](#部署)
 
-相同食材先按克或毫升合计，再转成 kg 或 L。例如 700 g 与 0.7 kg 合并为 1.4 kg，重新读取、CSV 和文本导出均保留小数。旧清单已丢失的小数需要重新生成清单才能恢复。
+| 锁定用餐安排，局部重排 | 按分区采购，勾选已买食材 |
+| :---: | :---: |
+| <img src="docs/menu-doodles-mobile.jpg" width="270" alt="手机端每周午餐和晚餐安排"> | <img src="docs/shopping-refined-mobile.jpg" width="270" alt="手机端分区采购清单与食材用量"> |
 
-## 目录
+## 一个可以复现的排餐冲突
 
-```text
-meal-planner/
-├─ docs/             四份阶段文档（需求 / 分析 / 设计 / 任务拆分）
-├─ backend/          FastAPI + SQLAlchemy
-└─ web/              Vite + React + Tailwind
-```
+1. 在示例数据中给周一晚餐选番茄炒蛋并锁定。菜谱需要 15 分钟，此时工作日晚餐上限是 30 分钟。
+2. 把上限改为 10 分钟，重新生成。锁定餐次不能替换，重复随机抽样也解决不了这个冲突。
+3. 系统在抽样前返回 `E_NO_SOLUTION`，提示具体餐次、菜名和时长。解锁后可以重新安排，也可以恢复原上限，保留这顿晚餐。
+
+[接口回归用例](backend/tests/test_generator.py)完整执行创建、换菜、锁定、修改设置、失败和恢复。想只验证这个场景，在已安装开发依赖的 backend 目录运行 `python -m pytest -k changed_limit`。
+
+## 排餐和采购的规则
+
+| 问题 | 实现 |
+| --- | --- |
+| 快手菜被午餐用完，晚餐怎么办？ | [生成器](backend/app/domain/generator.py)排除忌口与已锁定菜品，检查快手菜是否够用。先安排选择少的餐次，最后按日期还原显示顺序。 |
+| 偏好和禁忌冲突时听谁的？ | [硬约束](backend/app/domain/constraints/hard.py)检查重复、忌口与时长。[软约束](backend/app/domain/constraints/soft.py)只参与排序。相同输入与种子便于复现，随机抽样不保证全局最优。 |
+| 菜谱分两步放油，算复用吗？ | 同一道菜的食材先去重，再统计跨菜复用。采购时则要把两次用量都加上。见[评分测试](backend/tests/test_constraints.py)。 |
+| 菜单中途换了菜，旧清单还能用吗？ | [菜单服务](backend/app/services/menu_service.py)将改动后的菜单退回草稿，[采购服务](backend/app/services/shopping_service.py)阻止过期清单导出。勾选进度只保存在当前浏览器。 |
+
+## 用量与预算
+
+同一种食材的 700 g 和 0.7 kg 合并为 **1.4 kg**。先按克或毫升累计，再取整并转换为展示单位，避免整公斤取整。保存、重新读取、CSV 和文本导出共用这一结果。[采购回归测试](backend/tests/test_shopping.py)覆盖了换算与导出。旧清单已丢失的小数需要重新生成才能恢复。
+
+估价和采购使用相同的份数比例。没有定价的食材、提示量和无法换算的单位不参与估算。例如只有每个面包的单价时，不能直接拿它乘面包片数。预算用于方案排序，部分食材缺价时会低估开销。
+
+## 工程结构
+
+- [React 与 TypeScript](web/src/pages/MenuPage.tsx)处理排餐、换菜和锁定，[TanStack Query](web/src/api/queries.ts)负责请求与刷新。
+- [FastAPI](backend/app/main.py)接收请求，服务层负责数据库事务，领域层用普通 Python 对象独立执行排餐和汇总。
+- 默认使用 SQLite，部署可切换 PostgreSQL。做饭助手默认走本地规则，排餐和采购不依赖外部模型。
 
 ## 本地运行
 
@@ -27,10 +49,10 @@ meal-planner/
 cd backend
 py -3.12 -m venv .venv                     # 首次
 .venv\Scripts\python.exe -m pip install -r requirements-dev.txt
-run.cmd
+.\run.cmd
 ```
 
-启动后：
+启动后可访问以下地址。
 
 - 接口文档 <http://127.0.0.1:8000/docs>
 - 健康检查 <http://127.0.0.1:8000/api/health>
@@ -42,7 +64,7 @@ run.cmd
 
 ```powershell
 cd web
-npm install
+npm ci
 npm run dev
 ```
 
@@ -50,9 +72,12 @@ npm run dev
 
 本地开发时，后端进程设置 `MEALWEEK_LOGIN_PASSWORD` 即可启用管理员登录，用户名默认 `admin`，可用 `MEALWEEK_LOGIN_USERNAME` 修改。未设置密码时直接进入应用。本地通过 HTTP 测试时使用默认的 `MEALWEEK_COOKIE_SECURE=false`。
 
+<details>
+<summary>手机预览与前端目录</summary>
+
 **3. 手机上打开**
 
-双击 `web\dev-mobile.cmd`，它会带 `--host` 启动并打印一个 `Network:` 地址；
+仅在可信局域网内测试，先设置登录密码。双击 `web\dev-mobile.cmd`，它会带 `--host` 启动并打印一个 `Network:` 地址；
 手机连同一个 Wi-Fi，打开这个地址即可。电脑上的热更新会同步到手机。
 
 页面是移动优先的响应式布局，并带了 Web App Manifest：iPhone Safari 或
@@ -78,9 +103,12 @@ http://localhost:5173/mobile-preview.html
 | 顶部栏、底部 Tab、整体布局 | `web/src/components/AppShell.tsx` |
 | 单个页面 | `web/src/pages/*.tsx` |
 | 美食插画 | `web/src/components/FoodArt.tsx` |
-| 菜品配图 | `backend/app/static/recipes/`（文件名即菜谱 id）与 `backend/app/seed/recipes.json` 的 `imageUrl` |
+| 菜品配图 | `backend/app/static/recipes/`（文件名即菜谱 id）与 `backend/app/seed/recipe_images.json` |
 
-## 做饭小助手
+</details>
+
+<details>
+<summary>做饭助手与模型配置</summary>
 
 在网页打开小助手，选择一道菜后可以问「这道菜我能吃吗」，也可以问「今晚的菜怎么搭配」。默认由本地菜谱和规则回答，后端无需访问模型服务。已配置的模型请求失败时会返回本地回答，页面会显示本次回答使用的模式。
 
@@ -96,30 +124,32 @@ http://localhost:5173/mobile-preview.html
 
 启用模型后，普通饮食问答会发送当前问题、最近的对话和与问题相关的菜名及食材。过敏、保存等被识别为食品安全或健康相关的问题会在本地回答。家庭成员、忌口设置、菜单和采购数据不会自动加入对话。自行部署到公网时，请先配置登录密码再接入模型。
 
+</details>
+
 ## 测试
 
 ```powershell
 cd backend
 .venv\Scripts\python.exe -m pytest
-.venv\Scripts\python.exe -m scripts.smoke   # 对运行中的服务跑一遍主链路
+.venv\Scripts\python.exe -m scripts.smoke   # 会写入示例数据，仅对独立测试实例执行
 ```
 
-前端构建验证：
+另开终端，在项目根目录验证另开终端，在项目根目录验证前端。先安装 web 依赖，再执行以下命令。
 
-```powershell
+```sh
 cd web
 npm run build
+npm run check:pages
 ```
 
-页面渲染冒烟（用 mock 数据把 7 个页面各渲染一次，抓运行时错误）：
-
-```powershell
-cd web
-node_modules\@esbuild\win32-x64\esbuild.exe scripts/render-check.tsx --bundle --platform=node --format=cjs --jsx=automatic --alias:@=./src --outfile=.build-tmp/render-check.cjs
-node .build-tmp/render-check.cjs
-```
+[页面检查](web/scripts/render-check.tsx)使用内存中的示例菜单渲染各条路由，分别核对应用外壳和页面主标题。它可以发现首屏错误，点击、表单提交和浏览器存储仍需交互验证。
 
 ## 部署
+
+默认是单管理员工作区，Docker Compose 通过 Nginx 转发请求，数据库使用持久化卷。
+
+<details>
+<summary>Linux、Docker Compose 与数据库迁移</summary>
 
 ### 单台 Linux 服务器（Docker Compose）
 
@@ -188,18 +218,6 @@ python -m alembic check
 
 这些命令使用 `DATABASE_URL` 指定的数据库，未设置时使用 `backend/mealweek.db`。`current` 显示数据库版本，`upgrade head` 执行已有升级脚本，`check` 检查 ORM 模型与当前数据库结构是否还有待补的迁移。[Alembic 检查命令](https://alembic.sqlalchemy.org/en/latest/autogenerate.html#running-alembic-check-to-test-for-new-upgrade-operations)
 
-## 已知限制
+</details>
 
-- 登录功能提供一个管理员账号，用于管理这个部署里的菜单、成员和采购清单。
-- 免费实例休眠；数据量大时生成会变慢。
-
-## 本轮优化
-
-- 采购清单显示完成进度，支持隐藏已买、展开来源菜谱，并显示中文计数单位。
-- 勾选进度保存在当前浏览器，刷新或切换页面后保留；重新生成清单会重置，不跨设备同步。
-- 同一食材的不同单位独立勾选，过期清单禁用导出，加载失败可重试。
-- 按人数缩放后先合并用量，再把采购数量四舍五入成整数。页面和导出使用相同的数量。
-- 排餐优先安排受耗时限制的餐次；快手菜不足时显示所需数量和可用数量。
-- 候选菜单按每日安排去重，使用相同菜品但安排日期不同的方案可以分别保留。
-
-参考与验证说明见 [本轮优化记录](docs/05-优化记录.md)。
+[设计文档](docs/03-系统设计.md) · [优化记录](docs/05-优化记录.md) · [图片来源与许可](docs/图片来源.md)

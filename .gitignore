@@ -1,0 +1,48 @@
+# Python
+.venv/
+.python/
+.cache/
+.test-tmp/
+tests/_tmp/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.db
+*.sqlite3
+backend/app/static/uploads/
+
+# Node
+node_modules/
+dist/
+.vite/
+.build-tmp/
+.npm-cache/
+
+# 环境与编辑器
+.env
+.env.local
+.idea/
+.vscode/
+
+
+# Local data, secrets and generated test files
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.db-*
+*.sqlite
+*.sqlite3-*
+*.log
+backend/pytest-of-*/
+backend/pytest-cache-files-*/
+
+# Personal coursework and local preview artifacts
+/docs/*.doc*
+/docs/*.xls*
+/docs/report-assets/
+/web/*.png
+/web/preview*.html
+/web/doodle-sheet.html
+/web/sticker-sample.html

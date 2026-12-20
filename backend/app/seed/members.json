@@ -1,0 +1,7 @@
+{
+  "items": [
+    { "id": "m_wang", "name": "小王", "avoid": [] },
+    { "id": "m_li", "name": "小李", "avoid": ["i_beef"] },
+    { "id": "m_zhang", "name": "小张", "avoid": ["i_cilantro", "i_shrimp"] }
+  ]
+}

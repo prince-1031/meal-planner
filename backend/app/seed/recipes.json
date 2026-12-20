@@ -1,0 +1,3604 @@
+{
+  "items": [
+    {
+      "id": "r_tomato_egg",
+      "name": "番茄炒蛋",
+      "category": "家常",
+      "minutes": 15,
+      "tags": [
+        "酸甜",
+        "快手"
+      ],
+      "steps": "鸡蛋打散加少许盐；番茄切块；热油炒蛋盛出，炒番茄出汁后回锅翻匀。",
+      "items": [
+        {
+          "ingredientId": "i_egg",
+          "amount": "3",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_tomato",
+          "amount": "2",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_oil",
+          "amount": "1",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_salt",
+          "hint": "适量"
+        },
+        {
+          "ingredientId": "i_sugar",
+          "hint": "少许"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_tomato_egg.jpg"
+    },
+    {
+      "id": "r_cola_wing",
+      "name": "可乐鸡翅",
+      "category": "荤菜",
+      "minutes": 30,
+      "tags": [
+        "咸甜"
+      ],
+      "steps": "鸡翅两面划刀焯水；煎至微黄后加可乐、生抽、姜片小火收汁。",
+      "items": [
+        {
+          "ingredientId": "i_wing",
+          "amount": "500",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_cola",
+          "amount": "330",
+          "unit": "ml"
+        },
+        {
+          "ingredientId": "i_soy",
+          "amount": "2",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_ginger",
+          "amount": "3",
+          "unit": "slice"
+        },
+        {
+          "ingredientId": "i_wine",
+          "amount": "1",
+          "unit": "tbsp"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_cola_wing.jpg"
+    },
+    {
+      "id": "r_garlic_broccoli",
+      "name": "蒜蓉西兰花",
+      "category": "素菜",
+      "minutes": 10,
+      "tags": [
+        "清淡",
+        "快手"
+      ],
+      "steps": "西兰花掰小朵焯水；蒜末爆香后下锅快炒，加盐调味。",
+      "items": [
+        {
+          "ingredientId": "i_broccoli",
+          "amount": "400",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_garlic",
+          "amount": "2",
+          "unit": "clove"
+        },
+        {
+          "ingredientId": "i_oil",
+          "amount": "1",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_salt",
+          "hint": "适量"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_garlic_broccoli.jpg"
+    },
+    {
+      "id": "r_potato_shred",
+      "name": "青椒土豆丝",
+      "category": "素菜",
+      "minutes": 15,
+      "tags": [
+        "家常",
+        "微辣"
+      ],
+      "steps": "土豆切丝泡水去淀粉；热油下青椒丝与土豆丝，出锅前淋醋。",
+      "items": [
+        {
+          "ingredientId": "i_potato",
+          "amount": "2",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_pepper",
+          "amount": "1",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_vinegar",
+          "amount": "1",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_oil",
+          "amount": "1",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_salt",
+          "hint": "适量"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_potato_shred.jpg"
+    },
+    {
+      "id": "r_tomato_noodle",
+      "name": "西红柿鸡蛋面",
+      "category": "主食",
+      "minutes": 20,
+      "tags": [
+        "酸甜",
+        "快手"
+      ],
+      "steps": "番茄炒出汁加水煮开，下面条与蛋花，撒葱花。",
+      "items": [
+        {
+          "ingredientId": "i_egg",
+          "amount": "2",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_tomato",
+          "amount": "1",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_noodle",
+          "amount": "200",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_salt",
+          "hint": "适量"
+        },
+        {
+          "ingredientId": "i_scallion",
+          "hint": "少许"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_tomato_noodle.jpg"
+    },
+    {
+      "id": "r_beef_potato",
+      "name": "土豆炖牛肉",
+      "category": "荤菜",
+      "minutes": 60,
+      "tags": [
+        "咸香",
+        "炖菜"
+      ],
+      "steps": "牛肉焯水后与姜片同炖 40 分钟，加土豆块再炖 15 分钟调味。",
+      "items": [
+        {
+          "ingredientId": "i_potato",
+          "amount": "2",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_beef",
+          "amount": "500",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_soy",
+          "amount": "2",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_dark_soy",
+          "amount": "1",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_ginger",
+          "amount": "3",
+          "unit": "slice"
+        },
+        {
+          "ingredientId": "i_salt",
+          "hint": "适量"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_beef_potato.jpg"
+    },
+    {
+      "id": "r_stir_greens",
+      "name": "清炒时蔬",
+      "category": "素菜",
+      "minutes": 10,
+      "tags": [
+        "清淡",
+        "快手"
+      ],
+      "steps": "青菜洗净沥干；蒜末爆香，大火快炒至断生。",
+      "items": [
+        {
+          "ingredientId": "i_greens",
+          "amount": "400",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_garlic",
+          "amount": "2",
+          "unit": "clove"
+        },
+        {
+          "ingredientId": "i_oil",
+          "amount": "1",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_salt",
+          "hint": "适量"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_stir_greens.jpg"
+    },
+    {
+      "id": "r_mushroom_chicken",
+      "name": "香菇滑鸡",
+      "category": "荤菜",
+      "minutes": 35,
+      "tags": [
+        "咸鲜"
+      ],
+      "steps": "鸡腿切块用生抽淀粉腌 10 分钟；与香菇同蒸 20 分钟。",
+      "items": [
+        {
+          "ingredientId": "i_leg",
+          "amount": "2",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_mushroom",
+          "amount": "100",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_soy",
+          "amount": "2",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_starch",
+          "amount": "1",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_ginger",
+          "amount": "2",
+          "unit": "slice"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_mushroom_chicken.jpg"
+    },
+    {
+      "id": "r_mapo_tofu",
+      "name": "麻婆豆腐",
+      "category": "家常",
+      "minutes": 25,
+      "tags": [
+        "麻辣"
+      ],
+      "steps": "肉末炒散加豆瓣酱；下豆腐块小火煨 5 分钟，勾芡撒花椒。",
+      "items": [
+        {
+          "ingredientId": "i_tofu",
+          "amount": "400",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_porkmince",
+          "amount": "100",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_douban",
+          "amount": "1",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_sichuan",
+          "amount": "1",
+          "unit": "tsp"
+        },
+        {
+          "ingredientId": "i_oil",
+          "amount": "1",
+          "unit": "tbsp"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_mapo_tofu.jpg"
+    },
+    {
+      "id": "r_braised_ribs",
+      "name": "红烧排骨",
+      "category": "荤菜",
+      "minutes": 50,
+      "tags": [
+        "咸甜"
+      ],
+      "steps": "排骨焯水后炒糖色，加生抽老抽与热水小火焖 30 分钟收汁。",
+      "items": [
+        {
+          "ingredientId": "i_ribs",
+          "amount": "600",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_soy",
+          "amount": "2",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_dark_soy",
+          "amount": "1",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_sugar",
+          "amount": "1",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_ginger",
+          "amount": "3",
+          "unit": "slice"
+        },
+        {
+          "ingredientId": "i_wine",
+          "amount": "1",
+          "unit": "tbsp"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_braised_ribs.jpg"
+    },
+    {
+      "id": "r_wintermelon_soup",
+      "name": "冬瓜排骨汤",
+      "category": "汤",
+      "minutes": 60,
+      "tags": [
+        "清淡",
+        "汤品"
+      ],
+      "steps": "排骨焯水后炖 40 分钟，加冬瓜块再煮 15 分钟，只放盐。",
+      "items": [
+        {
+          "ingredientId": "i_waxgourd",
+          "amount": "300",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_ribs",
+          "amount": "400",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_ginger",
+          "amount": "2",
+          "unit": "slice"
+        },
+        {
+          "ingredientId": "i_salt",
+          "hint": "适量"
+        }
+      ]
+    },
+    {
+      "id": "r_seaweed_egg_soup",
+      "name": "紫菜蛋花汤",
+      "category": "汤",
+      "minutes": 10,
+      "tags": [
+        "清淡",
+        "快手"
+      ],
+      "steps": "水开后下紫菜，淋蛋液成花，点香油。",
+      "items": [
+        {
+          "ingredientId": "i_seaweed",
+          "amount": "10",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_egg",
+          "amount": "2",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_sesame_oil",
+          "amount": "1",
+          "unit": "tsp"
+        },
+        {
+          "ingredientId": "i_salt",
+          "hint": "适量"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_seaweed_egg_soup.jpg"
+    },
+    {
+      "id": "r_fried_rice",
+      "name": "蛋炒饭",
+      "category": "主食",
+      "minutes": 15,
+      "tags": [
+        "快手"
+      ],
+      "steps": "隔夜饭打散；炒蛋后下饭粒翻炒，撒葱花加盐。",
+      "items": [
+        {
+          "ingredientId": "i_rice",
+          "amount": "200",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_egg",
+          "amount": "2",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_scallion",
+          "amount": "1",
+          "unit": "root"
+        },
+        {
+          "ingredientId": "i_oil",
+          "amount": "1",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_salt",
+          "hint": "适量"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_fried_rice.jpg"
+    },
+    {
+      "id": "r_garlic_shrimp",
+      "name": "蒜蓉粉丝蒸虾",
+      "category": "荤菜",
+      "minutes": 25,
+      "tags": [
+        "鲜香"
+      ],
+      "steps": "粉丝泡软垫底，铺虾仁与蒜蓉，淋生抽蒸 8 分钟。",
+      "items": [
+        {
+          "ingredientId": "i_shrimp",
+          "amount": "300",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_vermicelli",
+          "amount": "50",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_garlic",
+          "amount": "4",
+          "unit": "clove"
+        },
+        {
+          "ingredientId": "i_soy",
+          "amount": "1",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_oil",
+          "amount": "1",
+          "unit": "tbsp"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_garlic_shrimp.jpg"
+    },
+    {
+      "id": "r_vinegar_cabbage",
+      "name": "醋溜白菜",
+      "category": "素菜",
+      "minutes": 15,
+      "tags": [
+        "酸辣"
+      ],
+      "steps": "干辣椒爆香，下白菜帮大火炒，沿锅边淋醋。",
+      "items": [
+        {
+          "ingredientId": "i_cabbage",
+          "amount": "400",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_vinegar",
+          "amount": "2",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_chili",
+          "amount": "10",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_oil",
+          "amount": "1",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_salt",
+          "hint": "适量"
+        }
+      ]
+    },
+    {
+      "id": "r_onion_pork",
+      "name": "洋葱炒肉",
+      "category": "家常",
+      "minutes": 20,
+      "tags": [
+        "咸香"
+      ],
+      "steps": "五花肉煸出油，下洋葱丝炒软，加生抽调味。",
+      "items": [
+        {
+          "ingredientId": "i_onion",
+          "amount": "1",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_porkbelly",
+          "amount": "200",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_soy",
+          "amount": "1",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_oil",
+          "amount": "1",
+          "unit": "tbsp"
+        }
+      ]
+    },
+    {
+      "id": "r_steamed_bass",
+      "name": "清蒸鲈鱼",
+      "category": "荤菜",
+      "minutes": 25,
+      "tags": [
+        "清淡",
+        "鲜"
+      ],
+      "steps": "鱼身铺姜片大火蒸 8 分钟，倒掉汤水，淋生抽热油撒葱丝。",
+      "items": [
+        {
+          "ingredientId": "i_bass",
+          "amount": "1",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_ginger",
+          "amount": "3",
+          "unit": "slice"
+        },
+        {
+          "ingredientId": "i_scallion",
+          "amount": "1",
+          "unit": "root"
+        },
+        {
+          "ingredientId": "i_soy",
+          "amount": "2",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_oil",
+          "amount": "1",
+          "unit": "tbsp"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_steamed_bass.jpg"
+    },
+    {
+      "id": "r_cucumber_salad",
+      "name": "凉拌黄瓜",
+      "category": "素菜",
+      "minutes": 10,
+      "tags": [
+        "清爽",
+        "快手"
+      ],
+      "steps": "黄瓜拍碎加盐腌 5 分钟，倒掉水，加蒜末醋香油拌匀。",
+      "items": [
+        {
+          "ingredientId": "i_cucumber",
+          "amount": "2",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_garlic",
+          "amount": "2",
+          "unit": "clove"
+        },
+        {
+          "ingredientId": "i_vinegar",
+          "amount": "1",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_sesame_oil",
+          "amount": "1",
+          "unit": "tsp"
+        },
+        {
+          "ingredientId": "i_salt",
+          "hint": "适量"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_cucumber_salad.jpg"
+    },
+    {
+      "id": "r_pumpkin_porridge",
+      "name": "南瓜粥",
+      "category": "主食",
+      "minutes": 30,
+      "tags": [
+        "清淡",
+        "甜"
+      ],
+      "steps": "南瓜切块与大米同煮 25 分钟，搅至绵密。",
+      "items": [
+        {
+          "ingredientId": "i_pumpkin",
+          "amount": "300",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_rice",
+          "amount": "80",
+          "unit": "g"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_pumpkin_porridge.jpg"
+    },
+    {
+      "id": "r_spinach_egg",
+      "name": "菠菜炒蛋",
+      "category": "家常",
+      "minutes": 15,
+      "tags": [
+        "家常"
+      ],
+      "steps": "菠菜焯水去草酸；炒蛋后下菠菜快炒调味。",
+      "items": [
+        {
+          "ingredientId": "i_spinach",
+          "amount": "300",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_egg",
+          "amount": "2",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_oil",
+          "amount": "1",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_salt",
+          "hint": "适量"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_spinach_egg.jpg"
+    },
+    {
+      "id": "r_dry_bean",
+      "name": "干煸豆角",
+      "category": "素菜",
+      "minutes": 20,
+      "tags": [
+        "香辣"
+      ],
+      "steps": "豆角煸至起皱，加干辣椒花椒炒香，撒盐。",
+      "items": [
+        {
+          "ingredientId": "i_bean",
+          "amount": "400",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_chili",
+          "amount": "10",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_sichuan",
+          "amount": "1",
+          "unit": "tsp"
+        },
+        {
+          "ingredientId": "i_oil",
+          "amount": "2",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_salt",
+          "hint": "适量"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_dry_bean.jpg"
+    },
+    {
+      "id": "r_tomato_beef",
+      "name": "番茄牛腩",
+      "category": "荤菜",
+      "minutes": 90,
+      "tags": [
+        "浓郁",
+        "炖菜"
+      ],
+      "steps": "牛腩焯水炖 60 分钟，加番茄与番茄酱再炖 20 分钟。",
+      "items": [
+        {
+          "ingredientId": "i_beef",
+          "amount": "600",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_tomato",
+          "amount": "3",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_ketchup",
+          "amount": "2",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_onion",
+          "amount": "1",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_ginger",
+          "amount": "2",
+          "unit": "slice"
+        }
+      ]
+    },
+    {
+      "id": "r_boiled_greens",
+      "name": "白灼菜心",
+      "category": "素菜",
+      "minutes": 10,
+      "tags": [
+        "清淡",
+        "快手"
+      ],
+      "steps": "菜心焯水摆盘，淋生抽，铺蒜末后浇热油。",
+      "items": [
+        {
+          "ingredientId": "i_greens",
+          "amount": "400",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_soy",
+          "amount": "1",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_oil",
+          "amount": "1",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_garlic",
+          "amount": "2",
+          "unit": "clove"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_boiled_greens.jpg"
+    },
+    {
+      "id": "r_curry_chicken",
+      "name": "咖喱鸡",
+      "category": "荤菜",
+      "minutes": 40,
+      "tags": [
+        "浓郁"
+      ],
+      "steps": "鸡腿煎香，加土豆胡萝卜与水煮 20 分钟，放咖喱块与椰浆收稠。",
+      "items": [
+        {
+          "ingredientId": "i_leg",
+          "amount": "2",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_potato",
+          "amount": "1",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_carrot",
+          "amount": "1",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_curry",
+          "amount": "50",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_coconut",
+          "amount": "100",
+          "unit": "ml"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_curry_chicken.jpg"
+    },
+    {
+      "id": "r_hot_sour_potato",
+      "name": "酸辣土豆丝",
+      "category": "素菜",
+      "minutes": 15,
+      "tags": [
+        "酸辣",
+        "快手"
+      ],
+      "steps": "干辣椒炝锅，下土豆丝大火快炒，淋醋加盐。",
+      "items": [
+        {
+          "ingredientId": "i_potato",
+          "amount": "2",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_chili",
+          "amount": "10",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_vinegar",
+          "amount": "2",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_oil",
+          "amount": "1",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_salt",
+          "hint": "适量"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_hot_sour_potato.jpg"
+    },
+    {
+      "id": "r_steamed_egg",
+      "name": "蒸蛋羹",
+      "category": "家常",
+      "minutes": 15,
+      "tags": [
+        "清淡",
+        "快手"
+      ],
+      "steps": "蛋液加 1.5 倍温水过筛，中小火蒸 10 分钟，淋生抽香油。",
+      "items": [
+        {
+          "ingredientId": "i_egg",
+          "amount": "3",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_soy",
+          "amount": "1",
+          "unit": "tsp"
+        },
+        {
+          "ingredientId": "i_sesame_oil",
+          "amount": "1",
+          "unit": "tsp"
+        },
+        {
+          "ingredientId": "i_salt",
+          "hint": "适量"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_steamed_egg.jpg"
+    },
+    {
+      "id": "r_three_delight",
+      "name": "三鲜汤",
+      "category": "汤",
+      "minutes": 20,
+      "tags": [
+        "鲜香",
+        "汤品"
+      ],
+      "steps": "香菇片煮出味，下虾仁鱿鱼煮熟，调味点香油。",
+      "items": [
+        {
+          "ingredientId": "i_shrimp",
+          "amount": "100",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_squid",
+          "amount": "100",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_mushroom",
+          "amount": "50",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_salt",
+          "hint": "适量"
+        },
+        {
+          "ingredientId": "i_sesame_oil",
+          "amount": "1",
+          "unit": "tsp"
+        }
+      ]
+    },
+    {
+      "id": "r_kungpao_chicken",
+      "name": "宫保鸡丁",
+      "category": "荤菜",
+      "minutes": 25,
+      "tags": [
+        "香辣",
+        "下饭"
+      ],
+      "steps": "鸡腿肉切丁上浆滑油；干辣椒花椒爆香，下黄瓜丁与调味汁快速翻炒。",
+      "items": [
+        {
+          "ingredientId": "i_leg",
+          "amount": "300",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_cucumber",
+          "amount": "1",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_chili",
+          "amount": "10",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_sichuan",
+          "amount": "1",
+          "unit": "tsp"
+        },
+        {
+          "ingredientId": "i_soy",
+          "amount": "2",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_sugar",
+          "amount": "1",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_vinegar",
+          "amount": "1",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_starch",
+          "amount": "1",
+          "unit": "tbsp"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_kungpao_chicken.jpg"
+    },
+    {
+      "id": "r_twice_pork",
+      "name": "回锅肉",
+      "category": "荤菜",
+      "minutes": 30,
+      "tags": [
+        "咸香",
+        "下饭"
+      ],
+      "steps": "五花肉整块煮至八成熟切片；煸出油后下豆瓣酱与青椒炒香。",
+      "items": [
+        {
+          "ingredientId": "i_porkbelly",
+          "amount": "300",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_pepper",
+          "amount": "1",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_douban",
+          "amount": "1",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_soy",
+          "amount": "1",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_garlic",
+          "amount": "2",
+          "unit": "clove"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_twice_pork.jpg"
+    },
+    {
+      "id": "r_yuxiang_pork",
+      "name": "鱼香肉丝",
+      "category": "荤菜",
+      "minutes": 25,
+      "tags": [
+        "酸甜",
+        "微辣"
+      ],
+      "steps": "肉丝上浆滑散；下胡萝卜丝与木耳同炒，倒入鱼香汁收浓。",
+      "items": [
+        {
+          "ingredientId": "i_porkmince",
+          "amount": "200",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_carrot",
+          "amount": "1",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_pepper",
+          "amount": "1",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_douban",
+          "amount": "1",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_vinegar",
+          "amount": "1",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_sugar",
+          "amount": "1",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_starch",
+          "amount": "1",
+          "unit": "tbsp"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_yuxiang_pork.jpg"
+    },
+    {
+      "id": "r_braised_pork",
+      "name": "红烧肉",
+      "category": "荤菜",
+      "minutes": 70,
+      "tags": [
+        "浓香",
+        "炖菜"
+      ],
+      "steps": "五花肉焯水后炒糖色；加生抽老抽与热水小火焖 50 分钟收汁。",
+      "items": [
+        {
+          "ingredientId": "i_porkbelly",
+          "amount": "500",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_sugar",
+          "amount": "1",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_soy",
+          "amount": "2",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_dark_soy",
+          "amount": "1",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_ginger",
+          "amount": "3",
+          "unit": "slice"
+        },
+        {
+          "ingredientId": "i_wine",
+          "amount": "1",
+          "unit": "tbsp"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_braised_pork.jpg"
+    },
+    {
+      "id": "r_sweet_sour_pork",
+      "name": "糖醋里脊",
+      "category": "荤菜",
+      "minutes": 35,
+      "tags": [
+        "酸甜"
+      ],
+      "steps": "里脊切条裹蛋液面粉炸至金黄；番茄酱糖醋调汁翻匀。",
+      "items": [
+        {
+          "ingredientId": "i_porkbelly",
+          "amount": "300",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_flour",
+          "amount": "50",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_egg",
+          "amount": "1",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_ketchup",
+          "amount": "2",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_sugar",
+          "amount": "1",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_vinegar",
+          "amount": "1",
+          "unit": "tbsp"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_sweet_sour_pork.jpg"
+    },
+    {
+      "id": "r_pepper_beef",
+      "name": "黑椒牛柳",
+      "category": "荤菜",
+      "minutes": 20,
+      "tags": [
+        "黑椒",
+        "快手"
+      ],
+      "steps": "牛柳用黑胡椒与淀粉抓匀；大火快炒，加洋葱与蚝油翻匀。",
+      "items": [
+        {
+          "ingredientId": "i_beef",
+          "amount": "300",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_onion",
+          "amount": "1",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_pepper",
+          "amount": "1",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_pepper_powder",
+          "amount": "1",
+          "unit": "tsp"
+        },
+        {
+          "ingredientId": "i_oyster",
+          "amount": "1",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_starch",
+          "amount": "1",
+          "unit": "tbsp"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_pepper_beef.jpg"
+    },
+    {
+      "id": "r_tomato_shrimp",
+      "name": "番茄虾仁",
+      "category": "荤菜",
+      "minutes": 15,
+      "tags": [
+        "酸甜",
+        "快手"
+      ],
+      "steps": "虾仁滑油盛出；番茄炒出汁后回锅虾仁，淋蛋液翻匀。",
+      "items": [
+        {
+          "ingredientId": "i_shrimp",
+          "amount": "250",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_tomato",
+          "amount": "2",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_egg",
+          "amount": "1",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_scallion",
+          "amount": "1",
+          "unit": "root"
+        },
+        {
+          "ingredientId": "i_salt",
+          "hint": "适量"
+        }
+      ]
+    },
+    {
+      "id": "r_garlic_ribs",
+      "name": "蒜香排骨",
+      "category": "荤菜",
+      "minutes": 45,
+      "tags": [
+        "蒜香"
+      ],
+      "steps": "排骨用蒜末生抽腌 20 分钟；煎至两面金黄后加少量水焖熟。",
+      "items": [
+        {
+          "ingredientId": "i_ribs",
+          "amount": "500",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_garlic",
+          "amount": "5",
+          "unit": "clove"
+        },
+        {
+          "ingredientId": "i_soy",
+          "amount": "2",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_sugar",
+          "amount": "1",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_wine",
+          "amount": "1",
+          "unit": "tbsp"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_garlic_ribs.jpg"
+    },
+    {
+      "id": "r_pan_chicken",
+      "name": "香煎鸡腿",
+      "category": "荤菜",
+      "minutes": 25,
+      "tags": [
+        "香嫩",
+        "快手"
+      ],
+      "steps": "鸡腿去骨用生抽蒜末腌 15 分钟；带皮面朝下煎至金黄。",
+      "items": [
+        {
+          "ingredientId": "i_leg",
+          "amount": "2",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_soy",
+          "amount": "2",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_garlic",
+          "amount": "3",
+          "unit": "clove"
+        },
+        {
+          "ingredientId": "i_pepper_powder",
+          "amount": "1",
+          "unit": "tsp"
+        },
+        {
+          "ingredientId": "i_oil",
+          "amount": "1",
+          "unit": "tbsp"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_pan_chicken.jpg"
+    },
+    {
+      "id": "r_mushroom_steam_chicken",
+      "name": "香菇蒸鸡",
+      "category": "荤菜",
+      "minutes": 30,
+      "tags": [
+        "清鲜",
+        "蒸菜"
+      ],
+      "steps": "鸡块用生抽淀粉腌 10 分钟；铺香菇与姜片上锅蒸 20 分钟。",
+      "items": [
+        {
+          "ingredientId": "i_leg",
+          "amount": "2",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_mushroom",
+          "amount": "100",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_ginger",
+          "amount": "2",
+          "unit": "slice"
+        },
+        {
+          "ingredientId": "i_soy",
+          "amount": "1",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_starch",
+          "amount": "1",
+          "unit": "tbsp"
+        }
+      ]
+    },
+    {
+      "id": "r_dry_shrimp",
+      "name": "干烧虾",
+      "category": "荤菜",
+      "minutes": 20,
+      "tags": [
+        "香辣"
+      ],
+      "steps": "虾开背煎至变色；下豆瓣酱姜末炒香，加糖收汁撒葱花。",
+      "items": [
+        {
+          "ingredientId": "i_shrimp",
+          "amount": "300",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_douban",
+          "amount": "1",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_scallion",
+          "amount": "1",
+          "unit": "root"
+        },
+        {
+          "ingredientId": "i_ginger",
+          "amount": "2",
+          "unit": "slice"
+        },
+        {
+          "ingredientId": "i_sugar",
+          "amount": "1",
+          "unit": "tsp"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_dry_shrimp.jpg"
+    },
+    {
+      "id": "r_onion_beef",
+      "name": "洋葱牛肉",
+      "category": "荤菜",
+      "minutes": 20,
+      "tags": [
+        "咸香",
+        "快手"
+      ],
+      "steps": "牛肉逆纹切片用蚝油淀粉腌 10 分钟；与洋葱大火快炒。",
+      "items": [
+        {
+          "ingredientId": "i_beef",
+          "amount": "250",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_onion",
+          "amount": "1",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_oyster",
+          "amount": "1",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_starch",
+          "amount": "1",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_oil",
+          "amount": "1",
+          "unit": "tbsp"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_onion_beef.jpg"
+    },
+    {
+      "id": "r_disanxian",
+      "name": "地三鲜",
+      "category": "素菜",
+      "minutes": 25,
+      "tags": [
+        "家常",
+        "下饭"
+      ],
+      "steps": "土豆茄子分别炸软；与青椒同炒，加蒜末生抽收汁。",
+      "items": [
+        {
+          "ingredientId": "i_potato",
+          "amount": "2",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_eggplant",
+          "amount": "1",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_pepper",
+          "amount": "1",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_garlic",
+          "amount": "3",
+          "unit": "clove"
+        },
+        {
+          "ingredientId": "i_soy",
+          "amount": "1",
+          "unit": "tbsp"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_disanxian.jpg"
+    },
+    {
+      "id": "r_yuxiang_eggplant",
+      "name": "鱼香茄子",
+      "category": "素菜",
+      "minutes": 25,
+      "tags": [
+        "鱼香",
+        "下饭"
+      ],
+      "steps": "茄子条煎软；下豆瓣酱蒜末炒香，倒入糖醋汁收浓。",
+      "items": [
+        {
+          "ingredientId": "i_eggplant",
+          "amount": "2",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_douban",
+          "amount": "1",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_garlic",
+          "amount": "3",
+          "unit": "clove"
+        },
+        {
+          "ingredientId": "i_vinegar",
+          "amount": "1",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_sugar",
+          "amount": "1",
+          "unit": "tbsp"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_yuxiang_eggplant.jpg"
+    },
+    {
+      "id": "r_hand_cabbage",
+      "name": "手撕包菜",
+      "category": "素菜",
+      "minutes": 15,
+      "tags": [
+        "爽脆",
+        "快手"
+      ],
+      "steps": "包菜手撕成片；干辣椒蒜片爆香后大火快炒，沿锅边淋醋。",
+      "items": [
+        {
+          "ingredientId": "i_cabbage",
+          "amount": "400",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_chili",
+          "amount": "10",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_vinegar",
+          "amount": "1",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_garlic",
+          "amount": "2",
+          "unit": "clove"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_hand_cabbage.jpg"
+    },
+    {
+      "id": "r_oyster_lettuce",
+      "name": "蚝油生菜",
+      "category": "素菜",
+      "minutes": 10,
+      "tags": [
+        "清淡",
+        "快手"
+      ],
+      "steps": "生菜焯水摆盘；蒜末蚝油调汁浇上。",
+      "items": [
+        {
+          "ingredientId": "i_lettuce",
+          "amount": "300",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_oyster",
+          "amount": "1",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_garlic",
+          "amount": "2",
+          "unit": "clove"
+        },
+        {
+          "ingredientId": "i_oil",
+          "amount": "1",
+          "unit": "tbsp"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_oyster_lettuce.jpg"
+    },
+    {
+      "id": "r_spinach_salad",
+      "name": "凉拌菠菜",
+      "category": "素菜",
+      "minutes": 10,
+      "tags": [
+        "清爽",
+        "快手"
+      ],
+      "steps": "菠菜焯水过凉挤干；蒜末醋香油拌匀。",
+      "items": [
+        {
+          "ingredientId": "i_spinach",
+          "amount": "300",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_garlic",
+          "amount": "2",
+          "unit": "clove"
+        },
+        {
+          "ingredientId": "i_vinegar",
+          "amount": "1",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_sesame_oil",
+          "amount": "1",
+          "unit": "tsp"
+        }
+      ]
+    },
+    {
+      "id": "r_corn_carrot",
+      "name": "玉米炒胡萝卜",
+      "category": "素菜",
+      "minutes": 15,
+      "tags": [
+        "清甜",
+        "快手"
+      ],
+      "steps": "玉米粒与胡萝卜丁焯水；少油快炒，只放盐。",
+      "items": [
+        {
+          "ingredientId": "i_corn",
+          "amount": "1",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_carrot",
+          "amount": "1",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_pepper",
+          "amount": "1",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_salt",
+          "hint": "适量"
+        }
+      ]
+    },
+    {
+      "id": "r_lotus_mix",
+      "name": "荷塘小炒",
+      "category": "素菜",
+      "minutes": 20,
+      "tags": [
+        "清爽"
+      ],
+      "steps": "莲藕片、胡萝卜、芹菜、玉米依次焯水；少油快炒勾薄芡。",
+      "items": [
+        {
+          "ingredientId": "i_lotus",
+          "amount": "200",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_carrot",
+          "amount": "1",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_celery",
+          "amount": "100",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_corn",
+          "amount": "1",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_salt",
+          "hint": "适量"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_lotus_mix.jpg"
+    },
+    {
+      "id": "r_garlic_eggplant",
+      "name": "蒜香茄子",
+      "category": "素菜",
+      "minutes": 20,
+      "tags": [
+        "蒜香"
+      ],
+      "steps": "茄子蒸软；蒜末爆香后下茄子与生抽翻炒。",
+      "items": [
+        {
+          "ingredientId": "i_eggplant",
+          "amount": "2",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_garlic",
+          "amount": "4",
+          "unit": "clove"
+        },
+        {
+          "ingredientId": "i_soy",
+          "amount": "1",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_oil",
+          "amount": "2",
+          "unit": "tbsp"
+        }
+      ]
+    },
+    {
+      "id": "r_mushroom_greens",
+      "name": "香菇青菜",
+      "category": "素菜",
+      "minutes": 15,
+      "tags": [
+        "清淡",
+        "快手"
+      ],
+      "steps": "香菇片炒香；下青菜大火快炒，蚝油调味。",
+      "items": [
+        {
+          "ingredientId": "i_mushroom",
+          "amount": "100",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_greens",
+          "amount": "300",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_garlic",
+          "amount": "2",
+          "unit": "clove"
+        },
+        {
+          "ingredientId": "i_oyster",
+          "amount": "1",
+          "unit": "tbsp"
+        }
+      ]
+    },
+    {
+      "id": "r_tomato_tofu",
+      "name": "番茄豆腐",
+      "category": "素菜",
+      "minutes": 20,
+      "tags": [
+        "酸甜"
+      ],
+      "steps": "番茄炒出汁；下豆腐块小火煨 5 分钟，撒葱花。",
+      "items": [
+        {
+          "ingredientId": "i_tofu",
+          "amount": "300",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_tomato",
+          "amount": "2",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_scallion",
+          "amount": "1",
+          "unit": "root"
+        },
+        {
+          "ingredientId": "i_salt",
+          "hint": "适量"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_tomato_tofu.jpg"
+    },
+    {
+      "id": "r_tomato_egg_soup",
+      "name": "番茄蛋汤",
+      "category": "汤",
+      "minutes": 15,
+      "tags": [
+        "清淡",
+        "快手"
+      ],
+      "steps": "番茄炒软加水煮开；淋蛋液成花，点香油撒葱花。",
+      "items": [
+        {
+          "ingredientId": "i_tomato",
+          "amount": "2",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_egg",
+          "amount": "2",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_scallion",
+          "amount": "1",
+          "unit": "root"
+        },
+        {
+          "ingredientId": "i_salt",
+          "hint": "适量"
+        },
+        {
+          "ingredientId": "i_sesame_oil",
+          "amount": "1",
+          "unit": "tsp"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_tomato_egg_soup.jpg"
+    },
+    {
+      "id": "r_corn_rib_soup",
+      "name": "玉米排骨汤",
+      "category": "汤",
+      "minutes": 60,
+      "tags": [
+        "清甜",
+        "汤品"
+      ],
+      "steps": "排骨焯水后与姜片炖 40 分钟；加玉米胡萝卜再炖 15 分钟。",
+      "items": [
+        {
+          "ingredientId": "i_corn",
+          "amount": "1",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_ribs",
+          "amount": "400",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_carrot",
+          "amount": "1",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_ginger",
+          "amount": "2",
+          "unit": "slice"
+        },
+        {
+          "ingredientId": "i_salt",
+          "hint": "适量"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_corn_rib_soup.jpg"
+    },
+    {
+      "id": "r_waxgourd_ball_soup",
+      "name": "冬瓜丸子汤",
+      "category": "汤",
+      "minutes": 30,
+      "tags": [
+        "清淡"
+      ],
+      "steps": "肉末加淀粉搅打上劲挤成丸子；与冬瓜片同煮 15 分钟。",
+      "items": [
+        {
+          "ingredientId": "i_porkmince",
+          "amount": "200",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_waxgourd",
+          "amount": "300",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_ginger",
+          "amount": "2",
+          "unit": "slice"
+        },
+        {
+          "ingredientId": "i_starch",
+          "amount": "1",
+          "unit": "tbsp"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_waxgourd_ball_soup.jpg"
+    },
+    {
+      "id": "r_tofu_greens_soup",
+      "name": "豆腐青菜汤",
+      "category": "汤",
+      "minutes": 15,
+      "tags": [
+        "清淡",
+        "快手"
+      ],
+      "steps": "水开下豆腐块煮 5 分钟；放青菜烫熟，点香油。",
+      "items": [
+        {
+          "ingredientId": "i_tofu",
+          "amount": "200",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_greens",
+          "amount": "200",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_salt",
+          "hint": "适量"
+        },
+        {
+          "ingredientId": "i_sesame_oil",
+          "amount": "1",
+          "unit": "tsp"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_tofu_greens_soup.jpg"
+    },
+    {
+      "id": "r_borscht",
+      "name": "罗宋汤",
+      "category": "汤",
+      "minutes": 50,
+      "tags": [
+        "酸甜",
+        "汤品"
+      ],
+      "steps": "牛肉块炖 30 分钟；加番茄、包菜、胡萝卜、洋葱再煮 15 分钟。",
+      "items": [
+        {
+          "ingredientId": "i_beef",
+          "amount": "300",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_tomato",
+          "amount": "2",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_cabbage",
+          "amount": "200",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_carrot",
+          "amount": "1",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_onion",
+          "amount": "1",
+          "unit": "piece"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_borscht.jpg"
+    },
+    {
+      "id": "r_scallion_noodle",
+      "name": "葱油拌面",
+      "category": "主食",
+      "minutes": 15,
+      "tags": [
+        "快手"
+      ],
+      "steps": "葱段小火熬至焦香；加生抽白糖调汁，拌入煮好的面条。",
+      "items": [
+        {
+          "ingredientId": "i_noodle",
+          "amount": "200",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_scallion",
+          "amount": "3",
+          "unit": "root"
+        },
+        {
+          "ingredientId": "i_soy",
+          "amount": "2",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_sugar",
+          "amount": "1",
+          "unit": "tsp"
+        },
+        {
+          "ingredientId": "i_oil",
+          "amount": "2",
+          "unit": "tbsp"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_scallion_noodle.jpg"
+    },
+    {
+      "id": "r_egg_pancake",
+      "name": "鸡蛋饼",
+      "category": "主食",
+      "minutes": 15,
+      "tags": [
+        "快手"
+      ],
+      "steps": "面粉加水调成稀糊；摊成薄饼后打入鸡蛋撒葱花煎熟。",
+      "items": [
+        {
+          "ingredientId": "i_flour",
+          "amount": "100",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_egg",
+          "amount": "2",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_scallion",
+          "amount": "2",
+          "unit": "root"
+        },
+        {
+          "ingredientId": "i_salt",
+          "hint": "适量"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_egg_pancake.jpg"
+    },
+    {
+      "id": "r_yangzhou_rice",
+      "name": "扬州炒饭",
+      "category": "主食",
+      "minutes": 20,
+      "tags": [
+        "家常"
+      ],
+      "steps": "鸡蛋炒散下米饭；加虾仁、胡萝卜丁、玉米粒翻炒调味。",
+      "items": [
+        {
+          "ingredientId": "i_rice",
+          "amount": "300",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_egg",
+          "amount": "2",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_shrimp",
+          "amount": "100",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_carrot",
+          "amount": "1",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_corn",
+          "amount": "50",
+          "unit": "g"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_yangzhou_rice.jpg"
+    },
+    {
+      "id": "r_tomato_dough",
+      "name": "西红柿疙瘩汤",
+      "category": "主食",
+      "minutes": 20,
+      "tags": [
+        "家常"
+      ],
+      "steps": "面粉滴水搓成小疙瘩；番茄炒汁加水煮开，下疙瘩与蛋液。",
+      "items": [
+        {
+          "ingredientId": "i_flour",
+          "amount": "100",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_tomato",
+          "amount": "2",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_egg",
+          "amount": "1",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_scallion",
+          "amount": "1",
+          "unit": "root"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_tomato_dough.jpg"
+    },
+    {
+      "id": "r_plain_rice",
+      "name": "白米饭",
+      "category": "主食",
+      "minutes": 20,
+      "tags": [
+        "主食"
+      ],
+      "steps": "大米淘洗后加水，电饭煲煮熟。",
+      "items": [
+        {
+          "ingredientId": "i_rice",
+          "amount": "200",
+          "unit": "g"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_plain_rice.jpg"
+    },
+    {
+      "id": "r_home_tofu",
+      "name": "家常豆腐",
+      "category": "家常",
+      "minutes": 25,
+      "tags": [
+        "家常",
+        "下饭"
+      ],
+      "steps": "豆腐煎至两面金黄；肉末豆瓣酱炒香后回锅豆腐焖 3 分钟。",
+      "items": [
+        {
+          "ingredientId": "i_tofu",
+          "amount": "400",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_porkmince",
+          "amount": "100",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_douban",
+          "amount": "1",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_garlic",
+          "amount": "2",
+          "unit": "clove"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_home_tofu.jpg"
+    },
+    {
+      "id": "r_ants_tree",
+      "name": "蚂蚁上树",
+      "category": "家常",
+      "minutes": 20,
+      "tags": [
+        "香辣"
+      ],
+      "steps": "粉丝泡软；肉末炒散加豆瓣酱，下粉丝与少量水收干。",
+      "items": [
+        {
+          "ingredientId": "i_vermicelli",
+          "amount": "100",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_porkmince",
+          "amount": "150",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_douban",
+          "amount": "1",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_scallion",
+          "amount": "1",
+          "unit": "root"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_ants_tree.jpg"
+    },
+    {
+      "id": "r_mince_egg",
+      "name": "肉末蒸蛋",
+      "category": "家常",
+      "minutes": 20,
+      "tags": [
+        "嫩滑"
+      ],
+      "steps": "蛋液加温水过筛蒸 10 分钟；肉末炒香铺面，淋生抽。",
+      "items": [
+        {
+          "ingredientId": "i_egg",
+          "amount": "3",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_porkmince",
+          "amount": "100",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_soy",
+          "amount": "1",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_scallion",
+          "amount": "1",
+          "unit": "root"
+        }
+      ]
+    },
+    {
+      "id": "r_cabbage_tofu",
+      "name": "白菜炖豆腐",
+      "category": "家常",
+      "minutes": 30,
+      "tags": [
+        "清淡",
+        "炖菜"
+      ],
+      "steps": "白菜炒软加水；下豆腐与粉丝小火炖 15 分钟。",
+      "items": [
+        {
+          "ingredientId": "i_cabbage",
+          "amount": "300",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_tofu",
+          "amount": "300",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_vermicelli",
+          "amount": "50",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_salt",
+          "hint": "适量"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_cabbage_tofu.jpg"
+    },
+    {
+      "id": "r_potato_eggplant",
+      "name": "土豆炖茄子",
+      "category": "家常",
+      "minutes": 30,
+      "tags": [
+        "家常",
+        "炖菜"
+      ],
+      "steps": "土豆茄子切块煎软；加生抽与热水焖 15 分钟。",
+      "items": [
+        {
+          "ingredientId": "i_potato",
+          "amount": "2",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_eggplant",
+          "amount": "2",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_pepper",
+          "amount": "1",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_soy",
+          "amount": "2",
+          "unit": "tbsp"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_potato_eggplant.jpg"
+    },
+    {
+      "id": "r_cucumber_egg",
+      "name": "黄瓜炒蛋",
+      "category": "家常",
+      "minutes": 15,
+      "tags": [
+        "清淡",
+        "快手"
+      ],
+      "steps": "鸡蛋炒散盛出；黄瓜片快炒后回锅，加盐调味。",
+      "items": [
+        {
+          "ingredientId": "i_cucumber",
+          "amount": "2",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_egg",
+          "amount": "3",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_garlic",
+          "amount": "2",
+          "unit": "clove"
+        },
+        {
+          "ingredientId": "i_salt",
+          "hint": "适量"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_cucumber_egg.jpg"
+    },
+    {
+      "id": "r_spicy_chicken",
+      "name": "辣子鸡丁",
+      "category": "荤菜",
+      "minutes": 30,
+      "tags": [
+        "香辣",
+        "下饭"
+      ],
+      "steps": "鸡丁炸至外酥；干辣椒花椒爆香后回锅，撒芝麻翻匀。",
+      "items": [
+        {
+          "ingredientId": "i_leg",
+          "amount": "350",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_chili",
+          "amount": "20",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_sichuan",
+          "amount": "1",
+          "unit": "tsp"
+        },
+        {
+          "ingredientId": "i_garlic",
+          "amount": "3",
+          "unit": "clove"
+        },
+        {
+          "ingredientId": "i_soy",
+          "amount": "1",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_oil",
+          "amount": "3",
+          "unit": "tbsp"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_spicy_chicken.jpg"
+    },
+    {
+      "id": "r_cola_leg",
+      "name": "可乐鸡腿",
+      "category": "荤菜",
+      "minutes": 35,
+      "tags": [
+        "咸甜",
+        "下饭"
+      ],
+      "steps": "鸡腿煎至微黄；倒入可乐生抽姜片，小火焖 20 分钟收汁。",
+      "items": [
+        {
+          "ingredientId": "i_leg",
+          "amount": "3",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_cola",
+          "amount": "330",
+          "unit": "ml"
+        },
+        {
+          "ingredientId": "i_soy",
+          "amount": "2",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_ginger",
+          "amount": "3",
+          "unit": "slice"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_cola_leg.jpg"
+    },
+    {
+      "id": "r_sauce_chicken",
+      "name": "酱爆鸡丁",
+      "category": "荤菜",
+      "minutes": 25,
+      "tags": [
+        "酱香",
+        "快手"
+      ],
+      "steps": "鸡丁滑油；豆瓣酱炒出红油，下黄瓜丁与鸡丁翻匀。",
+      "items": [
+        {
+          "ingredientId": "i_leg",
+          "amount": "300",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_cucumber",
+          "amount": "1",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_douban",
+          "amount": "1",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_soy",
+          "amount": "1",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_sugar",
+          "amount": "1",
+          "unit": "tsp"
+        }
+      ]
+    },
+    {
+      "id": "r_pepper_chicken",
+      "name": "黑椒鸡排",
+      "category": "荤菜",
+      "minutes": 25,
+      "tags": [
+        "黑椒",
+        "快手"
+      ],
+      "steps": "鸡腿肉拍松腌黑胡椒；裹薄粉煎至两面金黄。",
+      "items": [
+        {
+          "ingredientId": "i_leg",
+          "amount": "2",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_pepper_powder",
+          "amount": "1",
+          "unit": "tsp"
+        },
+        {
+          "ingredientId": "i_oyster",
+          "amount": "1",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_flour",
+          "amount": "30",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_oil",
+          "amount": "2",
+          "unit": "tbsp"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_pepper_chicken.jpg"
+    },
+    {
+      "id": "r_scallion_beef",
+      "name": "葱爆牛肉",
+      "category": "荤菜",
+      "minutes": 20,
+      "tags": [
+        "葱香",
+        "快手"
+      ],
+      "steps": "牛肉片用生抽淀粉腌 10 分钟；大葱段爆香后大火快炒。",
+      "items": [
+        {
+          "ingredientId": "i_beef",
+          "amount": "300",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_scallion",
+          "amount": "4",
+          "unit": "root"
+        },
+        {
+          "ingredientId": "i_soy",
+          "amount": "2",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_starch",
+          "amount": "1",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_oil",
+          "amount": "2",
+          "unit": "tbsp"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_scallion_beef.jpg"
+    },
+    {
+      "id": "r_curry_beef",
+      "name": "咖喱牛肉",
+      "category": "荤菜",
+      "minutes": 60,
+      "tags": [
+        "咖喱",
+        "炖菜"
+      ],
+      "steps": "牛肉块炖 30 分钟；加土豆胡萝卜与咖喱块再煮 15 分钟。",
+      "items": [
+        {
+          "ingredientId": "i_beef",
+          "amount": "400",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_potato",
+          "amount": "1",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_carrot",
+          "amount": "1",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_curry",
+          "amount": "50",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_coconut",
+          "amount": "100",
+          "unit": "ml"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_curry_beef.jpg"
+    },
+    {
+      "id": "r_braised_wing",
+      "name": "红烧鸡翅",
+      "category": "荤菜",
+      "minutes": 30,
+      "tags": [
+        "咸香"
+      ],
+      "steps": "鸡翅煎至微黄；加生抽老抽糖与热水焖 15 分钟收汁。",
+      "items": [
+        {
+          "ingredientId": "i_wing",
+          "amount": "500",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_soy",
+          "amount": "2",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_dark_soy",
+          "amount": "1",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_sugar",
+          "amount": "1",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_ginger",
+          "amount": "2",
+          "unit": "slice"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_braised_wing.jpg"
+    },
+    {
+      "id": "r_salt_pepper_shrimp",
+      "name": "椒盐虾",
+      "category": "荤菜",
+      "minutes": 20,
+      "tags": [
+        "椒盐",
+        "快手"
+      ],
+      "steps": "虾裹薄粉炸至酥脆；蒜末辣椒爆香后回锅撒椒盐。",
+      "items": [
+        {
+          "ingredientId": "i_shrimp",
+          "amount": "300",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_flour",
+          "amount": "30",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_pepper_powder",
+          "amount": "1",
+          "unit": "tsp"
+        },
+        {
+          "ingredientId": "i_chili",
+          "amount": "10",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_garlic",
+          "amount": "2",
+          "unit": "clove"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_salt_pepper_shrimp.jpg"
+    },
+    {
+      "id": "r_braised_bass",
+      "name": "红烧鲈鱼",
+      "category": "荤菜",
+      "minutes": 30,
+      "tags": [
+        "咸香"
+      ],
+      "steps": "鲈鱼两面煎定型；加姜片生抽糖与热水焖 10 分钟。",
+      "items": [
+        {
+          "ingredientId": "i_bass",
+          "amount": "1",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_soy",
+          "amount": "2",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_ginger",
+          "amount": "3",
+          "unit": "slice"
+        },
+        {
+          "ingredientId": "i_scallion",
+          "amount": "1",
+          "unit": "root"
+        },
+        {
+          "ingredientId": "i_sugar",
+          "amount": "1",
+          "unit": "tsp"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_braised_bass.jpg"
+    },
+    {
+      "id": "r_pepper_pork",
+      "name": "青椒肉丝",
+      "category": "荤菜",
+      "minutes": 20,
+      "tags": [
+        "家常",
+        "快手"
+      ],
+      "steps": "肉丝上浆滑散；青椒丝快炒后回锅，生抽调味。",
+      "items": [
+        {
+          "ingredientId": "i_porkbelly",
+          "amount": "200",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_pepper",
+          "amount": "2",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_soy",
+          "amount": "1",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_starch",
+          "amount": "1",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_garlic",
+          "amount": "2",
+          "unit": "clove"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_pepper_pork.jpg"
+    },
+    {
+      "id": "r_dry_pot_cabbage",
+      "name": "干锅包菜",
+      "category": "素菜",
+      "minutes": 15,
+      "tags": [
+        "香辣",
+        "快手"
+      ],
+      "steps": "包菜撕片大火煸炒；加干辣椒蒜片与生抽炒软。",
+      "items": [
+        {
+          "ingredientId": "i_cabbage",
+          "amount": "400",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_chili",
+          "amount": "10",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_garlic",
+          "amount": "3",
+          "unit": "clove"
+        },
+        {
+          "ingredientId": "i_soy",
+          "amount": "1",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_oil",
+          "amount": "2",
+          "unit": "tbsp"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_dry_pot_cabbage.jpg"
+    },
+    {
+      "id": "r_garlic_spinach",
+      "name": "蒜蓉菠菜",
+      "category": "素菜",
+      "minutes": 10,
+      "tags": [
+        "清淡",
+        "快手"
+      ],
+      "steps": "菠菜焯水摆盘；蒜末爆香后淋在菠菜上。",
+      "items": [
+        {
+          "ingredientId": "i_spinach",
+          "amount": "300",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_garlic",
+          "amount": "3",
+          "unit": "clove"
+        },
+        {
+          "ingredientId": "i_sesame_oil",
+          "amount": "1",
+          "unit": "tsp"
+        },
+        {
+          "ingredientId": "i_salt",
+          "hint": "适量"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_garlic_spinach.jpg"
+    },
+    {
+      "id": "r_stir_lotus",
+      "name": "清炒藕片",
+      "category": "素菜",
+      "minutes": 15,
+      "tags": [
+        "清爽",
+        "快手"
+      ],
+      "steps": "藕片泡水去淀粉；青椒同炒，出锅前淋醋。",
+      "items": [
+        {
+          "ingredientId": "i_lotus",
+          "amount": "300",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_pepper",
+          "amount": "1",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_vinegar",
+          "amount": "1",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_salt",
+          "hint": "适量"
+        },
+        {
+          "ingredientId": "i_oil",
+          "amount": "1",
+          "unit": "tbsp"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_stir_lotus.jpg"
+    },
+    {
+      "id": "r_tomato_potato",
+      "name": "番茄土豆片",
+      "category": "素菜",
+      "minutes": 20,
+      "tags": [
+        "酸甜"
+      ],
+      "steps": "土豆片煎至微黄；番茄炒出汁后回锅焖 3 分钟。",
+      "items": [
+        {
+          "ingredientId": "i_potato",
+          "amount": "2",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_tomato",
+          "amount": "2",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_garlic",
+          "amount": "2",
+          "unit": "clove"
+        },
+        {
+          "ingredientId": "i_salt",
+          "hint": "适量"
+        }
+      ]
+    },
+    {
+      "id": "r_braised_eggplant",
+      "name": "红烧茄子",
+      "category": "素菜",
+      "minutes": 25,
+      "tags": [
+        "咸香",
+        "下饭"
+      ],
+      "steps": "茄子条煎软；加生抽糖蒜末与少量水焖至入味。",
+      "items": [
+        {
+          "ingredientId": "i_eggplant",
+          "amount": "2",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_soy",
+          "amount": "2",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_sugar",
+          "amount": "1",
+          "unit": "tsp"
+        },
+        {
+          "ingredientId": "i_garlic",
+          "amount": "3",
+          "unit": "clove"
+        },
+        {
+          "ingredientId": "i_oil",
+          "amount": "3",
+          "unit": "tbsp"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_braised_eggplant.jpg"
+    },
+    {
+      "id": "r_cold_tofu",
+      "name": "凉拌豆腐",
+      "category": "素菜",
+      "minutes": 10,
+      "tags": [
+        "清爽",
+        "快手"
+      ],
+      "steps": "嫩豆腐切块焯水；淋生抽香油，撒葱花。",
+      "items": [
+        {
+          "ingredientId": "i_tofu",
+          "amount": "300",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_scallion",
+          "amount": "1",
+          "unit": "root"
+        },
+        {
+          "ingredientId": "i_soy",
+          "amount": "1",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_sesame_oil",
+          "amount": "1",
+          "unit": "tsp"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_cold_tofu.jpg"
+    },
+    {
+      "id": "r_celery_mushroom",
+      "name": "芹菜炒蘑菇",
+      "category": "素菜",
+      "minutes": 15,
+      "tags": [
+        "清淡",
+        "快手"
+      ],
+      "steps": "芹菜段焯水；蘑菇片炒香后同炒，蚝油调味。",
+      "items": [
+        {
+          "ingredientId": "i_celery",
+          "amount": "200",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_mushroom",
+          "amount": "150",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_garlic",
+          "amount": "2",
+          "unit": "clove"
+        },
+        {
+          "ingredientId": "i_oyster",
+          "amount": "1",
+          "unit": "tbsp"
+        }
+      ]
+    },
+    {
+      "id": "r_cold_enoki",
+      "name": "凉拌金针菇",
+      "category": "素菜",
+      "minutes": 10,
+      "tags": [
+        "酸辣",
+        "快手"
+      ],
+      "steps": "金针菇焯熟过凉；蒜末辣椒醋香油拌匀。",
+      "items": [
+        {
+          "ingredientId": "i_enoki",
+          "amount": "300",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_garlic",
+          "amount": "3",
+          "unit": "clove"
+        },
+        {
+          "ingredientId": "i_vinegar",
+          "amount": "1",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_sesame_oil",
+          "amount": "1",
+          "unit": "tsp"
+        },
+        {
+          "ingredientId": "i_chili",
+          "amount": "5",
+          "unit": "g"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_cold_enoki.jpg"
+    },
+    {
+      "id": "r_mushroom_egg",
+      "name": "蘑菇炒蛋",
+      "category": "素菜",
+      "minutes": 15,
+      "tags": [
+        "家常",
+        "快手"
+      ],
+      "steps": "鸡蛋炒散盛出；蘑菇片炒软后回锅，撒葱花。",
+      "items": [
+        {
+          "ingredientId": "i_mushroom",
+          "amount": "150",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_egg",
+          "amount": "3",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_scallion",
+          "amount": "1",
+          "unit": "root"
+        },
+        {
+          "ingredientId": "i_salt",
+          "hint": "适量"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_mushroom_egg.jpg"
+    },
+    {
+      "id": "r_mince_tofu",
+      "name": "肉末豆腐",
+      "category": "家常",
+      "minutes": 20,
+      "tags": [
+        "家常",
+        "下饭"
+      ],
+      "steps": "肉末炒散；下豆腐块与生抽焖 3 分钟，撒葱花。",
+      "items": [
+        {
+          "ingredientId": "i_tofu",
+          "amount": "400",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_porkmince",
+          "amount": "100",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_scallion",
+          "amount": "1",
+          "unit": "root"
+        },
+        {
+          "ingredientId": "i_soy",
+          "amount": "1",
+          "unit": "tbsp"
+        }
+      ]
+    },
+    {
+      "id": "r_bean_noodle",
+      "name": "豆角焖面",
+      "category": "家常",
+      "minutes": 35,
+      "tags": [
+        "家常",
+        "一锅出"
+      ],
+      "steps": "五花肉煸出油，下豆角翻炒；加水后铺面条焖 15 分钟。",
+      "items": [
+        {
+          "ingredientId": "i_bean",
+          "amount": "300",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_noodle",
+          "amount": "200",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_porkbelly",
+          "amount": "150",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_soy",
+          "amount": "2",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_garlic",
+          "amount": "3",
+          "unit": "clove"
+        }
+      ]
+    },
+    {
+      "id": "r_eggplant_pot",
+      "name": "茄子煲",
+      "category": "家常",
+      "minutes": 30,
+      "tags": [
+        "家常",
+        "下饭"
+      ],
+      "steps": "茄子煎软；肉末豆瓣酱炒香，加茄子与少量水焖 8 分钟。",
+      "items": [
+        {
+          "ingredientId": "i_eggplant",
+          "amount": "2",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_porkmince",
+          "amount": "100",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_douban",
+          "amount": "1",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_garlic",
+          "amount": "2",
+          "unit": "clove"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_eggplant_pot.jpg"
+    },
+    {
+      "id": "r_potato_chicken",
+      "name": "土豆烧鸡",
+      "category": "家常",
+      "minutes": 50,
+      "tags": [
+        "家常",
+        "炖菜"
+      ],
+      "steps": "鸡块煸炒上色；加土豆块生抽与热水焖 25 分钟。",
+      "items": [
+        {
+          "ingredientId": "i_leg",
+          "amount": "2",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_potato",
+          "amount": "2",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_soy",
+          "amount": "2",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_ginger",
+          "amount": "2",
+          "unit": "slice"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_potato_chicken.jpg"
+    },
+    {
+      "id": "r_cabbage_vermicelli",
+      "name": "白菜炒粉丝",
+      "category": "家常",
+      "minutes": 20,
+      "tags": [
+        "家常"
+      ],
+      "steps": "肉末炒散；下白菜与泡软粉丝，生抽调味收干。",
+      "items": [
+        {
+          "ingredientId": "i_cabbage",
+          "amount": "300",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_vermicelli",
+          "amount": "80",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_porkmince",
+          "amount": "80",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_soy",
+          "amount": "1",
+          "unit": "tbsp"
+        }
+      ]
+    },
+    {
+      "id": "r_mince_bean",
+      "name": "肉末豆角",
+      "category": "家常",
+      "minutes": 25,
+      "tags": [
+        "家常",
+        "下饭"
+      ],
+      "steps": "豆角煸至起皱；肉末炒香后同炒，加蒜末生抽。",
+      "items": [
+        {
+          "ingredientId": "i_bean",
+          "amount": "300",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_porkmince",
+          "amount": "100",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_garlic",
+          "amount": "3",
+          "unit": "clove"
+        },
+        {
+          "ingredientId": "i_soy",
+          "amount": "1",
+          "unit": "tbsp"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_mince_bean.jpg"
+    },
+    {
+      "id": "r_waxgourd_shrimp_soup",
+      "name": "冬瓜虾仁汤",
+      "category": "汤",
+      "minutes": 20,
+      "tags": [
+        "清淡",
+        "快手"
+      ],
+      "steps": "冬瓜片煮软；下虾仁与姜丝煮 3 分钟，调盐。",
+      "items": [
+        {
+          "ingredientId": "i_waxgourd",
+          "amount": "300",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_shrimp",
+          "amount": "150",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_ginger",
+          "amount": "2",
+          "unit": "slice"
+        },
+        {
+          "ingredientId": "i_salt",
+          "hint": "适量"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_waxgourd_shrimp_soup.jpg"
+    },
+    {
+      "id": "r_spinach_egg_soup",
+      "name": "菠菜蛋汤",
+      "category": "汤",
+      "minutes": 15,
+      "tags": [
+        "清淡",
+        "快手"
+      ],
+      "steps": "水开下菠菜；淋蛋液成花，点香油。",
+      "items": [
+        {
+          "ingredientId": "i_spinach",
+          "amount": "200",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_egg",
+          "amount": "2",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_salt",
+          "hint": "适量"
+        },
+        {
+          "ingredientId": "i_sesame_oil",
+          "amount": "1",
+          "unit": "tsp"
+        }
+      ]
+    },
+    {
+      "id": "r_mushroom_chicken_soup",
+      "name": "香菇鸡汤",
+      "category": "汤",
+      "minutes": 60,
+      "tags": [
+        "清鲜",
+        "汤品"
+      ],
+      "steps": "鸡块焯水后与姜片炖 40 分钟；加香菇再炖 15 分钟。",
+      "items": [
+        {
+          "ingredientId": "i_leg",
+          "amount": "2",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_mushroom",
+          "amount": "100",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_ginger",
+          "amount": "3",
+          "unit": "slice"
+        },
+        {
+          "ingredientId": "i_salt",
+          "hint": "适量"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_mushroom_chicken_soup.jpg"
+    },
+    {
+      "id": "r_tomato_beef_soup",
+      "name": "番茄牛肉汤",
+      "category": "汤",
+      "minutes": 50,
+      "tags": [
+        "酸甜",
+        "汤品"
+      ],
+      "steps": "牛肉块炖 30 分钟；加番茄洋葱再煮 15 分钟调味。",
+      "items": [
+        {
+          "ingredientId": "i_beef",
+          "amount": "300",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_tomato",
+          "amount": "2",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_onion",
+          "amount": "1",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_salt",
+          "hint": "适量"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_tomato_beef_soup.jpg"
+    },
+    {
+      "id": "r_pumpkin_soup",
+      "name": "南瓜浓汤",
+      "category": "汤",
+      "minutes": 30,
+      "tags": [
+        "香甜",
+        "汤品"
+      ],
+      "steps": "南瓜与洋葱炒软加水煮 15 分钟；搅打成泥后加牛奶。",
+      "items": [
+        {
+          "ingredientId": "i_pumpkin",
+          "amount": "400",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_milk",
+          "amount": "200",
+          "unit": "ml"
+        },
+        {
+          "ingredientId": "i_onion",
+          "amount": "1",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_salt",
+          "hint": "适量"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_pumpkin_soup.jpg"
+    },
+    {
+      "id": "r_plain_noodle",
+      "name": "阳春面",
+      "category": "主食",
+      "minutes": 10,
+      "tags": [
+        "清淡",
+        "快手"
+      ],
+      "steps": "面条煮熟捞入碗中；冲入葱油生抽调好的热汤。",
+      "items": [
+        {
+          "ingredientId": "i_noodle",
+          "amount": "200",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_scallion",
+          "amount": "2",
+          "unit": "root"
+        },
+        {
+          "ingredientId": "i_soy",
+          "amount": "2",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_oil",
+          "amount": "1",
+          "unit": "tbsp"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_plain_noodle.jpg"
+    },
+    {
+      "id": "r_fried_noodle",
+      "name": "炒面",
+      "category": "主食",
+      "minutes": 20,
+      "tags": [
+        "家常"
+      ],
+      "steps": "面条煮八成熟；五花肉煸香后下包菜与面条翻炒。",
+      "items": [
+        {
+          "ingredientId": "i_noodle",
+          "amount": "250",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_cabbage",
+          "amount": "200",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_porkbelly",
+          "amount": "100",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_soy",
+          "amount": "1",
+          "unit": "tbsp"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_fried_noodle.jpg"
+    },
+    {
+      "id": "r_omurice",
+      "name": "蛋包饭",
+      "category": "主食",
+      "minutes": 25,
+      "tags": [
+        "家常"
+      ],
+      "steps": "洋葱炒软加米饭番茄酱炒匀；蛋液摊成饼包住炒饭。",
+      "items": [
+        {
+          "ingredientId": "i_rice",
+          "amount": "250",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_egg",
+          "amount": "3",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_ketchup",
+          "amount": "2",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_onion",
+          "amount": "1",
+          "unit": "piece"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_omurice.jpg"
+    },
+    {
+      "id": "r_scallion_pancake",
+      "name": "葱油饼",
+      "category": "主食",
+      "minutes": 25,
+      "tags": [
+        "面食"
+      ],
+      "steps": "面团擀开抹油撒葱花；卷起压扁后煎至两面金黄。",
+      "items": [
+        {
+          "ingredientId": "i_flour",
+          "amount": "200",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_scallion",
+          "amount": "3",
+          "unit": "root"
+        },
+        {
+          "ingredientId": "i_oil",
+          "amount": "2",
+          "unit": "tbsp"
+        },
+        {
+          "ingredientId": "i_salt",
+          "hint": "适量"
+        }
+      ],
+      "imageUrl": "/media/recipes/r_scallion_pancake.jpg"
+    },
+    {
+      "id": "r_curry_rice",
+      "name": "咖喱炒饭",
+      "category": "主食",
+      "minutes": 20,
+      "tags": [
+        "咖喱",
+        "快手"
+      ],
+      "steps": "咖喱粉炒香；下米饭、胡萝卜丁与鸡蛋翻炒均匀。",
+      "items": [
+        {
+          "ingredientId": "i_rice",
+          "amount": "300",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_curry",
+          "amount": "20",
+          "unit": "g"
+        },
+        {
+          "ingredientId": "i_egg",
+          "amount": "2",
+          "unit": "piece"
+        },
+        {
+          "ingredientId": "i_carrot",
+          "amount": "1",
+          "unit": "piece"
+        }
+      ]
+    }
+  ]
+}

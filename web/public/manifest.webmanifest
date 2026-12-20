@@ -1,0 +1,20 @@
+{
+  "name": "一周食单",
+  "short_name": "食单",
+  "description": "菜谱、一周菜单与采购清单",
+  "lang": "zh-CN",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F5EEDB",
+  "theme_color": "#F5EEDB",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.build-tmp/
+.npm-cache/
+.env*
+*.png
+*.html
+!index.html
+!public/**

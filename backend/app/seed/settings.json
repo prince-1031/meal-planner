@@ -1,0 +1,8 @@
+{
+  "people": 2,
+  "baseServings": 2,
+  "workdayMinuteLimit": 30,
+  "restrictedSlots": ["Mon-Fri:dinner"],
+  "softWeights": { "budget": 1.0, "taste": 1.0, "reuse": 1.0 },
+  "generator": { "attempts": 300, "candidates": 3 }
+}

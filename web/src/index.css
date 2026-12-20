@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper-base: #f5eedb;
+  --paper-fiber: url("/textures/paper-fiber-v1.jpg");
+  --paper-tile: 640px;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background-color: var(--paper-base);
+  color: #2b2a23;
+  font-family: "Inter", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* 暖色纤维纸：位图提供真实纸浆层次，薄色罩保持文字可读。 */
+body,
+.paper-texture {
+  background-color: var(--paper-base);
+  background-image: linear-gradient(rgba(255, 251, 236, 0.24), rgba(255, 251, 236, 0.24)),
+    var(--paper-fiber);
+  background-size: auto, var(--paper-tile) var(--paper-tile);
+  background-repeat: repeat;
+}
+
+/* 卡片、弹窗与导航同用一张纸纹；更厚的奶油色罩形成纸片层次。 */
+.paper-surface {
+  background-color: #fffaf0;
+  background-image: linear-gradient(rgba(255, 251, 240, 0.89), rgba(255, 251, 240, 0.89)),
+    var(--paper-fiber);
+  background-size: auto, var(--paper-tile) var(--paper-tile);
+  background-repeat: repeat;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 250, 0.8),
+    0 2px 5px rgba(91, 75, 42, 0.04);
+}
+
+.paper-header {
+  background-color: #f7f0de;
+  background-image: linear-gradient(rgba(255, 251, 236, 0.55), rgba(255, 251, 236, 0.55)),
+    var(--paper-fiber);
+  background-size: auto, var(--paper-tile) var(--paper-tile);
+  background-repeat: repeat;
+}
+
+/* 点阵（预览页仍在用） */
+.paper-dots {
+  background-image: radial-gradient(#ded7c2 1px, transparent 1px);
+  background-size: 18px 18px;
+  background-position: -9px -9px;
+}
+
+::selection {
+  background: #dfe3c8;
+  color: #2c331f;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #d3ccb8 transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #d3ccb8;
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0.45;
+  cursor: pointer;
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(2deg);
+  }
+}
+
+.floaty {
+  animation: floaty 5s ease-in-out infinite;
+}

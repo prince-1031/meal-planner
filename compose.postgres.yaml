@@ -1,0 +1,28 @@
+services:
+  api:
+    environment:
+      DATABASE_URL: postgresql+psycopg://mealweek@postgres:5432/mealweek
+      PGPASSWORD: "${MEALWEEK_POSTGRES_PASSWORD:?Set MEALWEEK_POSTGRES_PASSWORD in the project .env}"
+    depends_on:
+      postgres:
+        condition: service_healthy
+        restart: true
+
+  postgres:
+    image: postgres:17-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: mealweek
+      POSTGRES_DB: mealweek
+      POSTGRES_PASSWORD: "${MEALWEEK_POSTGRES_PASSWORD:?Set MEALWEEK_POSTGRES_PASSWORD in the project .env}"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 20s
+
+volumes:
+  postgres_data:

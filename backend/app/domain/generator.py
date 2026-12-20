@@ -1,8 +1,4 @@
-"""菜单生成：随机重启 + 打分排序。
-
-为什么不用回溯搜索：14 个餐次的约束很松，300 轮随机重启几乎必然出解；
-回溯要维护搜索栈，代码量和调试成本高一个量级，收益只在“菜谱极少”时才有。
-"""
+"""在固定的可行菜谱池中按种子抽样，按软约束排序并去重。"""
 
 from __future__ import annotations
 
@@ -60,11 +56,77 @@ def _contains_avoided(recipe: Recipe, context: CheckContext) -> bool:
     )
 
 
-def _fits_time(recipe: Recipe, day: date, slot: str, settings: dict) -> bool:
-    rules = settings.get("restrictedSlots", ["Mon-Fri:dinner"])
-    if not is_restricted(day, slot, rules):
-        return True
-    return recipe.minutes <= int(settings.get("workdayMinuteLimit", 30))
+def _validate_locked(meals: tuple[Meal, ...], context: CheckContext, start: date) -> None:
+    """锁定项不会被随机替换，冲突无法通过增加重试次数解决。"""
+    if not meals:
+        return
+    passed, reasons = check_hard(WeeklyMenu("locked", start, meals), context)
+    if not passed:
+        raise NoSolutionError(
+            "锁定餐次与当前规则冲突",
+            hint=f"{reasons[0]}。请先解锁相关餐次，再重新生成",
+            context={"lockedSlots": [meal.key() for meal in meals], "reasons": list(reasons)},
+        )
+
+
+def _eligible_pools(
+    recipes: dict[str, Recipe],
+    context: CheckContext,
+    free_slots: list[tuple[date, str]],
+    locked_ids: set[str],
+    per_meal: int,
+) -> dict[tuple[date, str], list[Recipe]]:
+    # 所有受限餐次共用同一时间上限。两组候选只读，抽样时另行跟踪已用菜品。
+    pool = sorted(
+        (
+            recipe
+            for recipe in recipes.values()
+            if recipe.id not in locked_ids
+            and recipe.minutes > 0
+            and not _contains_avoided(recipe, context)
+        ),
+        key=lambda recipe: recipe.id,
+    )
+    required = len(free_slots) * per_meal
+    if len(pool) < required:
+        raise NotEnoughRecipesError(
+            f"可用菜谱只有 {len(pool)} 道，至少需要 {required} 道",
+            hint="请补充符合成员忌口条件的菜谱，或减少排餐天数",
+            context={"available": len(pool), "required": required},
+        )
+
+    rules = context.settings.get("restrictedSlots", ["Mon-Fri:dinner"])
+    restricted = {slot for slot in free_slots if is_restricted(*slot, rules)}
+    limit = int(context.settings.get("workdayMinuteLimit", 30))
+    quick = [recipe for recipe in pool if recipe.minutes <= limit]
+    required = len(restricted) * per_meal
+    if len(quick) < required:
+        raise NoSolutionError(
+            f"受限餐次需要 {required} 道不重复的快手菜，目前只有 {len(quick)} 道",
+            hint="增加符合耗时和忌口条件的菜谱，或提高工作日耗时上限",
+            context={"available": len(quick), "required": required},
+        )
+    return {slot: quick if slot in restricted else pool for slot in free_slots}
+
+
+def _pick_dishes(
+    pool: list[Recipe], used: set[str], count: int, rng: random.Random
+) -> tuple[str, ...]:
+    """从当前餐次的候选池选菜，荤素搭配仅是偏好。"""
+    picked: list[str] = []
+    categories: set[str] = set()
+    for _ in range(count):
+        candidates = [recipe for recipe in pool if recipe.id not in used]
+        if not candidates:
+            return ()
+        if not picked and count >= 2:
+            candidates = [r for r in candidates if r.category == "荤菜"] or candidates
+        preferred = [r for r in candidates if r.category not in categories]
+        recipe = rng.choice(preferred or candidates)
+        picked.append(recipe.id)
+        categories.add(recipe.category)
+        used.add(recipe.id)
+    return tuple(picked)
 
 
 def generate(
@@ -76,99 +138,32 @@ def generate(
 ) -> list[Candidate]:
     rng = random.Random(seed)
     slots = list(_slot_list(options.start_date, options.days))
-    locked_by_slot = {(meal.date, meal.slot): meal for meal in locked_meals}
+    in_range = set(slots)
+    locked_by_slot = {
+        (meal.date, meal.slot): meal for meal in locked_meals if (meal.date, meal.slot) in in_range
+    }
+    locked_meals = tuple(locked_by_slot.values())
     locked_ids = {dish for meal in locked_meals for dish in meal.dish_ids()}
 
-    pool = [
-        recipe
-        for recipe in recipes.values()
-        if recipe.minutes > 0 and not _contains_avoided(recipe, context)
-    ]
-    pool.sort(key=lambda recipe: recipe.id)
-
+    _validate_locked(locked_meals, context, options.start_date)
     free_slots = [slot for slot in slots if slot not in locked_by_slot]
-    free_dishes = len(free_slots) * max(1, options.dishes_per_meal)
-    available = len([recipe for recipe in pool if recipe.id not in locked_ids])
-    if available < free_dishes:
-        raise NotEnoughRecipesError(
-            f"可用菜谱只有 {available} 道，至少需要 {free_dishes} 道",
-            hint="补充菜谱，或放宽成员的忌口条件；也可以先解锁部分餐次",
-            context={"available": available, "required": free_dishes},
-        )
-
     per_meal = max(1, options.dishes_per_meal)
-    eligible = {
-        slot: [recipe for recipe in pool
-               if recipe.id not in locked_ids
-               and _fits_time(recipe, slot[0], slot[1], context.settings)]
-        for slot in free_slots
-    }
-    # 当前规则下受限餐次共享快手菜池，先检查数量并优先安排这些餐次。
-    restricted = [slot for slot in free_slots
-                  if is_restricted(slot[0], slot[1], context.settings.get(
-                      "restrictedSlots", ["Mon-Fri:dinner"]))]
-    if restricted:
-        required = len(restricted) * per_meal
-        available_quick = len(eligible[restricted[0]])
-        if available_quick < required:
-            raise NoSolutionError(
-                f"受限餐次需要 {required} 道不重复的快手菜，目前只有 {available_quick} 道",
-                hint="增加符合耗时和忌口条件的菜谱，或提高工作日耗时上限",
-                context={"available": available_quick, "required": required},
-            )
-    planning_slots = sorted(slots, key=lambda slot: len(eligible.get(slot, ())))
+    eligible = _eligible_pools(recipes, context, free_slots, locked_ids, per_meal)
+    planning_slots = sorted(free_slots, key=lambda slot: len(eligible[slot]))
     slot_order = {slot: index for index, slot in enumerate(slots)}
     failures: dict[str, int] = {}
     results: list[Candidate] = []
 
-    for _ in range(max(1, options.attempts)):
+    attempts = max(1, options.attempts) if free_slots else 1
+    for _ in range(attempts):
         used: set[str] = set(locked_ids)
-        meals: list[Meal] = []
+        meals = list(locked_by_slot.values())
 
         for day, slot in planning_slots:
-            locked_meal = locked_by_slot.get((day, slot))
-            if locked_meal is not None:
-                meals.append(locked_meal)
-                continue
-
-            picked: list[Recipe] = []
-            categories: set[str] = set()
-
-            for _ in range(per_meal):
-                candidates = [
-                    recipe
-                    for recipe in eligible[(day, slot)]
-                    if recipe.id not in used
-                ]
-                if not candidates:
-                    break
-                # 一餐多菜时，第一道优先荤菜，避免排出"全素"的一餐
-                if not picked and per_meal >= 2:
-                    protein = [
-                        recipe for recipe in candidates if recipe.category == "荤菜"
-                    ]
-                    if protein:
-                        candidates = protein
-                # 先保证一餐里类别有变化：优先没出现过的类别
-                preferred = [
-                    recipe for recipe in candidates if recipe.category not in categories
-                ] or candidates
-                recipe = preferred[rng.randrange(len(preferred))]
-                picked.append(recipe)
-                categories.add(recipe.category)
-                used.add(recipe.id)
-
-            if len(picked) < per_meal:
+            dishes = _pick_dishes(eligible[(day, slot)], used, per_meal, rng)
+            if not dishes:
                 break
-
-            meals.append(
-                Meal(
-                    date=day,
-                    slot=slot,
-                    recipe_id=picked[0].id,
-                    side_ids=tuple(recipe.id for recipe in picked[1:]),
-                )
-            )
+            meals.append(Meal(day, slot, dishes[0], side_ids=dishes[1:]))
         else:
             meals.sort(key=lambda meal: slot_order[(meal.date, meal.slot)])
             menu = WeeklyMenu(
@@ -190,13 +185,11 @@ def generate(
         detail = "；".join(f"{name} 失败 {count} 次" for name, count in sorted(failures.items()))
         raise NoSolutionError(
             "排不出满足全部硬约束的菜单",
-            hint=f"尝试 {options.attempts} 次仍无解" + (f"：{detail}" if detail else ""),
-            context={"attempts": options.attempts},
+            hint=f"尝试 {attempts} 次仍无解" + (f"：{detail}" if detail else ""),
+            context={"attempts": attempts},
         )
 
-    results.sort(
-        key=lambda c: (-c.score, tuple(dish for m in c.meals for dish in m.dish_ids()))
-    )
+    results.sort(key=lambda c: (-c.score, tuple(dish for m in c.meals for dish in m.dish_ids())))
 
     unique: list[Candidate] = []
     seen: set[tuple[tuple[str, ...], ...]] = set()

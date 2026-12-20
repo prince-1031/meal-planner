@@ -70,11 +70,13 @@ def test_quick_recipes_are_reserved_for_restricted_slots() -> None:
     assert len(meals) == 14
     assert len({meal.recipe_id for meal in meals}) == 14
     assert [(m.date, m.slot) for m in meals] == [
-        (START + timedelta(days=day), slot)
-        for day in range(7) for slot in ("lunch", "dinner")
+        (START + timedelta(days=day), slot) for day in range(7) for slot in ("lunch", "dinner")
     ]
-    assert all(recipes[m.recipe_id].minutes <= 30
-               for m in meals if m.date.weekday() < 5 and m.slot == "dinner")
+    assert all(
+        recipes[m.recipe_id].minutes <= 30
+        for m in meals
+        if m.date.weekday() < 5 and m.slot == "dinner"
+    )
 
 
 def test_quick_recipe_shortage_explains_how_many_are_missing() -> None:
@@ -86,8 +88,12 @@ def test_quick_recipe_shortage_explains_how_many_are_missing() -> None:
 
 def test_candidates_can_offer_different_schedules_with_the_same_recipes() -> None:
     recipes = {f"r{i}": make_recipe(i) for i in range(14)}
-    result = generate(recipes, CheckContext(recipes=recipes),
-                      GenerateOptions(start_date=START, attempts=10, candidates=3), seed=42)
+    result = generate(
+        recipes,
+        CheckContext(recipes=recipes),
+        GenerateOptions(start_date=START, attempts=10, candidates=3),
+        seed=42,
+    )
     assert len(result) == 3
     assert len({tuple(m.recipe_id for m in c.meals) for c in result}) == 3
 
@@ -95,16 +101,23 @@ def test_candidates_can_offer_different_schedules_with_the_same_recipes() -> Non
 def test_restricted_multi_dish_slots_keep_locked_meals() -> None:
     recipes = {f"r{i}": make_recipe(i, 20 if i < 15 else 60) for i in range(42)}
     locked = Meal(START, "dinner", "r0", locked=True, side_ids=("r1", "r2"))
-    result = generate(recipes, CheckContext(recipes=recipes),
-                      GenerateOptions(start_date=START, attempts=1, dishes_per_meal=3),
-                      seed=42, locked_meals=(locked,))
+    result = generate(
+        recipes,
+        CheckContext(recipes=recipes),
+        GenerateOptions(start_date=START, attempts=1, dishes_per_meal=3),
+        seed=42,
+        locked_meals=(locked,),
+    )
     meals = result[0].meals
     assert meals[1] == locked
     ids = [rid for meal in meals for rid in meal.dish_ids()]
     assert len(ids) == len(set(ids)) == 42
-    assert all(recipes[rid].minutes <= 30 for meal in meals
-               if meal.date.weekday() < 5 and meal.slot == "dinner"
-               for rid in meal.dish_ids())
+    assert all(
+        recipes[rid].minutes <= 30
+        for meal in meals
+        if meal.date.weekday() < 5 and meal.slot == "dinner"
+        for rid in meal.dish_ids()
+    )
 
 
 def test_generate_api_is_deterministic(client: TestClient) -> None:
@@ -118,16 +131,57 @@ def test_generate_api_is_deterministic(client: TestClient) -> None:
     assert first.json()["candidates"] == second.json()["candidates"]
 
 
+def test_locked_side_dish_conflict_explains_which_meal_to_unlock() -> None:
+    recipes = {f"r{i}": make_recipe(i) for i in range(20)}
+    recipes["r1"] = make_recipe(1, minutes=60)
+    locked = Meal(START, "dinner", "r0", locked=True, side_ids=("r1",))
+    with pytest.raises(NoSolutionError) as error:
+        generate(
+            recipes,
+            CheckContext(recipes=recipes),
+            GenerateOptions(START),
+            seed=7,
+            locked_meals=(locked,),
+        )
+    assert error.value.context["lockedSlots"] == [locked.key()]
+    assert "周一晚餐" in error.value.hint and "菜1" in error.value.hint
+    assert "解锁" in error.value.hint
+
+
 def test_generate_candidates_have_14_unique_meals(client: TestClient) -> None:
-    body = client.post(
-        "/api/menu/generate", json={"startDate": "2026-10-19", "seed": 7}
-    ).json()
+    body = client.post("/api/menu/generate", json={"startDate": "2026-10-19", "seed": 7}).json()
 
     assert len(body["candidates"]) == 3
     for candidate in body["candidates"]:
         ids = [meal["recipeId"] for meal in candidate["meals"]]
         assert len(ids) == 14
         assert len(set(ids)) == 14
+
+
+def test_changed_limit_reports_locked_dinner_and_allows_recovery(client: TestClient) -> None:
+    week = {"startDate": START.isoformat()}
+    dinner = {"date": START.isoformat(), "slot": "dinner"}
+    assert client.post("/api/menu", json=week).status_code == 201
+    meal = {**dinner, "recipeId": "r_tomato_egg"}
+    assert client.post("/api/menu/replace", json=meal).is_success
+    assert client.post("/api/menu/lock", json={**dinner, "locked": True}).is_success
+    settings = client.get("/api/settings").json()
+    original = settings["workdayMinuteLimit"]
+    settings["workdayMinuteLimit"] = 10
+    assert client.put("/api/settings", json=settings).is_success
+
+    conflict = client.post("/api/menu/generate", json=week)
+    assert conflict.status_code == 422
+    error = conflict.json()["error"]
+    assert error["code"] == "E_NO_SOLUTION"
+    assert "番茄炒蛋" in error["hint"] and "解锁" in error["hint"]
+
+    settings["workdayMinuteLimit"] = original
+    assert client.put("/api/settings", json=settings).is_success
+    result = client.post("/api/menu/generate", json={**week, "seed": 42})
+    assert result.is_success
+    for candidate in result.json()["candidates"]:
+        assert candidate["meals"][1]["recipeId"] == "r_tomato_egg"
 
 
 def test_generate_returns_seed_when_omitted(client: TestClient) -> None:
@@ -137,9 +191,7 @@ def test_generate_returns_seed_when_omitted(client: TestClient) -> None:
 
 
 def test_apply_candidate_creates_filled_menu(client: TestClient) -> None:
-    body = client.post(
-        "/api/menu/generate", json={"startDate": "2026-10-19", "seed": 42}
-    ).json()
+    body = client.post("/api/menu/generate", json={"startDate": "2026-10-19", "seed": 42}).json()
     candidate = body["candidates"][0]
 
     resp = client.post(

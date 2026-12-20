@@ -17,6 +17,7 @@ from app.domain.constraints.soft import (
     BudgetConstraint,
     ReuseConstraint,
     TasteVarietyConstraint,
+    recipe_cost,
 )
 from app.domain.entities import Ingredient, Meal, Member, Recipe, RecipeItem, WeeklyMenu
 from app.domain.quantity import Quantity
@@ -32,9 +33,7 @@ def make_recipe(rid, name, minutes=20, tags=(), items=()):
         category="家常",
         minutes=minutes,
         tags=tuple(tags),
-        items=tuple(
-            RecipeItem(ingredient_id=i, quantity=Quantity.of(a, u)) for i, a, u in items
-        ),
+        items=tuple(RecipeItem(ingredient_id=i, quantity=Quantity.of(a, u)) for i, a, u in items),
     )
 
 
@@ -78,8 +77,18 @@ def test_time_limit_only_applies_to_weekday_dinner() -> None:
     weekday = make_menu([(MONDAY, "dinner", "r1")])
     weekend = make_menu([(SATURDAY, "dinner", "r1")])
 
-    assert TimeLimitConstraint().check(weekday, CheckContext(recipes=recipes, settings=settings)).passed is False
-    assert TimeLimitConstraint().check(weekend, CheckContext(recipes=recipes, settings=settings)).passed is True
+    assert (
+        TimeLimitConstraint()
+        .check(weekday, CheckContext(recipes=recipes, settings=settings))
+        .passed
+        is False
+    )
+    assert (
+        TimeLimitConstraint()
+        .check(weekend, CheckContext(recipes=recipes, settings=settings))
+        .passed
+        is True
+    )
 
 
 def test_budget_scores_full_when_within_limit() -> None:
@@ -118,8 +127,10 @@ def test_budget_and_shopping_use_same_serving_ratio() -> None:
     dish = make_recipe("r", "米饭", items=[("rice", "400", "g")])
     menu = make_menu([(MONDAY, "lunch", "r")])
     ctx = CheckContext(
-        recipes={"r": dish}, ingredients={"rice": rice},
-        settings={"people": 4, "baseServings": 2}, budget=Decimal("6"),
+        recipes={"r": dish},
+        ingredients={"rice": rice},
+        settings={"people": 4, "baseServings": 2},
+        budget=Decimal("6"),
     )
     assert build(menu, ctx.recipes, ctx.ingredients, ctx.serving_ratio)[0].amount == 800
     assert recipe_cost(dish, ctx) == Decimal("8")
@@ -128,9 +139,13 @@ def test_budget_and_shopping_use_same_serving_ratio() -> None:
 
 def test_reject_nonpositive_budgets(client: TestClient) -> None:
     for invalid in ("0", "-1", "NaN", "Infinity"):
-        response = client.post("/api/menu/generate", json={
-            "startDate": "2026-10-19", "budget": invalid,
-        })
+        response = client.post(
+            "/api/menu/generate",
+            json={
+                "startDate": "2026-10-19",
+                "budget": invalid,
+            },
+        )
         assert response.status_code == 422
 
 
@@ -163,6 +178,22 @@ def test_reuse_scores_shared_ingredients() -> None:
     result = ReuseConstraint().check(menu, CheckContext(recipes=recipes))
 
     assert result.score == 50
+
+
+def test_budget_does_not_price_slices_as_whole_items() -> None:
+    context = CheckContext(
+        ingredients={
+            "bread": Ingredient("bread", "面包", "主食", "piece", Decimal("8")),
+        }
+    )
+    recipe = make_recipe("r", "吐司", items=[("bread", "2", "slice")])
+    assert recipe_cost(recipe, context) == 0
+
+
+def test_reuse_counts_dishes_not_repeated_rows_in_one_recipe() -> None:
+    recipe = make_recipe("r", "炒蛋", items=[("oil", "5", "ml"), ("oil", "10", "ml")])
+    menu = make_menu([(MONDAY, "lunch", "r")])
+    assert ReuseConstraint().check(menu, CheckContext(recipes={"r": recipe})).score == 0
 
 
 def _new_menu(client: TestClient) -> None:

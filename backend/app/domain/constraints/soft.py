@@ -7,7 +7,7 @@ from decimal import Decimal
 
 from app.domain.constraints.base import CheckContext, ConstraintResult
 from app.domain.entities import Recipe, WeeklyMenu
-from app.domain.units import get_unit
+from app.domain.units import Dimension, get_unit
 
 
 def recipe_cost(recipe: Recipe, context: CheckContext) -> Decimal:
@@ -22,6 +22,9 @@ def recipe_cost(recipe: Recipe, context: CheckContext) -> Decimal:
             continue
         default = get_unit(ingredient.default_unit)
         if quantity.dimension is not default.dimension:
+            continue
+        # 没有每个食材的切分比例，不能用“个”的单价估算“片”。
+        if default.dimension is Dimension.COUNT and quantity.unit_id != default.id:
             continue
         amount = quantity.to_base() / default.factor
         total += amount * ingredient.price
@@ -54,9 +57,7 @@ class BudgetConstraint:
         return ConstraintResult(
             passed=True,
             score=score,
-            reasons=(
-                f"预估花费 {total:.0f} 元，超出预算 {total - context.budget:.0f} 元",
-            ),
+            reasons=(f"预估花费 {total:.0f} 元，超出预算 {total - context.budget:.0f} 元",),
         )
 
 
@@ -96,8 +97,7 @@ class ReuseConstraint:
                 recipe = context.recipes.get(recipe_id)
                 if recipe is None:
                     continue
-                for item in recipe.items:
-                    counter[item.ingredient_id] += 1
+                counter.update(recipe.ingredient_ids())
 
         if not counter:
             return ConstraintResult(passed=True, score=0)

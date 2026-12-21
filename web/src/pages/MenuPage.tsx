@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Lock, LockOpen, RefreshCw } from "lucide-react";
+import CandidateScore from "@/components/CandidateScore";
 import { api } from "@/api/client";
 import { useAction, useBootstrap } from "@/api/queries";
 import type { Candidate, GenerateResult, Meal, Recipe } from "@/api/types";
@@ -79,6 +80,12 @@ export default function MenuPage() {
   const [preview, setPreview] = useState<Candidate | null>(null);
   const [replaceTarget, setReplaceTarget] = useState<Meal | null>(null);
   const [search, setSearch] = useState("");
+
+  function changeParams(patch: Partial<typeof params>) {
+    setGenerated(null);
+    setPreview(null);
+    setParams({ ...params, ...patch });
+  }
 
   const generate = useAction(
     () =>
@@ -446,8 +453,12 @@ export default function MenuPage() {
             </Button>
             <Button
               variant="secondary"
-              onClick={() => generate.mutate(undefined)}
-                disabled={generate.isPending || invalidBudget}
+              onClick={() => {
+                setGenerated(null);
+                setPreview(null);
+                generate.mutate(undefined);
+              }}
+              disabled={generate.isPending || apply.isPending || invalidBudget || !params.startDate}
             >
               <RefreshCw size={15} /> {generated ? "重新生成" : "开始生成"}
             </Button>
@@ -459,8 +470,9 @@ export default function MenuPage() {
             <Field label="起始日期">
               <Input
                 type="date"
+                disabled={generate.isPending || apply.isPending}
                 value={params.startDate}
-                onChange={(event) => setParams({ ...params, startDate: event.target.value })}
+                onChange={(event) => changeParams({ startDate: event.target.value })}
               />
             </Field>
             <Field label="预算（元，可空）">
@@ -468,16 +480,18 @@ export default function MenuPage() {
                 placeholder="200"
                 inputMode="decimal"
                 aria-invalid={invalidBudget}
+                disabled={generate.isPending || apply.isPending}
                 value={params.budget}
-                onChange={(event) => setParams({ ...params, budget: event.target.value })}
+                onChange={(event) => changeParams({ budget: event.target.value })}
               />
               {invalidBudget && <span role="alert" className="text-xs text-red-700">预算请填正数，或留空</span>}
             </Field>
             <Field label="随机种子（可空）">
               <Input
                 placeholder="42"
+                disabled={generate.isPending || apply.isPending}
                 value={params.seed}
-                onChange={(event) => setParams({ ...params, seed: event.target.value })}
+                onChange={(event) => changeParams({ seed: event.target.value })}
               />
             </Field>
           </div>
@@ -504,11 +518,6 @@ export default function MenuPage() {
                         方案 {index + 1}
                         <span className="ml-2 text-xs text-muted">得分 {candidate.score}</span>
                       </p>
-                      <p className="mt-1 text-[11px] text-muted">
-                        {candidate.violations.length === 0
-                          ? "没有违规项"
-                          : candidate.violations.join("；")}
-                      </p>
                     </div>
                     <div className="flex shrink-0 gap-2">
                       <Button
@@ -518,19 +527,20 @@ export default function MenuPage() {
                       >
                         {preview === candidate ? "收起" : "查看"}
                       </Button>
-                      <Button size="sm" onClick={() => apply.mutate(candidate)}>
+                      <Button size="sm" disabled={apply.isPending || generate.isPending} onClick={() => apply.mutate(candidate)}>
                         采用
                       </Button>
                     </div>
                   </div>
 
+                  <CandidateScore candidate={candidate} />
                   {preview === candidate && (
                     <div className="mt-3 grid grid-cols-2 gap-1.5 border-t border-line pt-3 text-[11px] text-muted md:grid-cols-4">
                       {candidate.meals.map((meal) => (
-                        <div key={`${meal.date}-${meal.slot}`} className="truncate">
+                        <div key={`${meal.date}-${meal.slot}`} className="break-words">
                           {dayLabel(meal.date).short} {SLOT_LABEL[meal.slot]}：
                           <span className="text-ink">
-                            {recipeById.get(meal.recipeId)?.name ?? meal.recipeId}
+                            {[meal.recipeId, ...meal.sideIds].map((id) => recipeById.get(id)?.name ?? id).join("、")}
                           </span>
                         </div>
                       ))}

@@ -15,7 +15,9 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.domain.errors import NotFoundError, StateError, ValidationError
+from app.domain.constraints.registry import check_hard
 from app.domain.entities import Meal as DomainMeal
+from app.domain.entities import WeeklyMenu
 from app.domain.generator import GenerateOptions
 from app.domain.generator import generate as generate_candidates
 from app.models import Meal, MealSide, Menu, Setting, ShoppingList
@@ -24,6 +26,9 @@ from app.schemas_generate import (
     ApplyIn,
     CandidateMealOut,
     CandidateOut,
+    CostOut,
+    FactorOut,
+    PriceGapOut,
     GenerateIn,
     GenerateOut,
 )
@@ -160,9 +165,7 @@ def add_dish(session: Session, payload: DishIn) -> Menu:
             context={"recipeId": payload.recipe_id},
         )
 
-    if recipe.id == meal.recipe_id or any(
-        side.recipe_id == recipe.id for side in meal.sides
-    ):
+    if recipe.id == meal.recipe_id or any(side.recipe_id == recipe.id for side in meal.sides):
         raise ValidationError(
             "这道菜已经在餐里了",
             hint="换一道试试",
@@ -337,6 +340,19 @@ def generate(session: Session, payload: GenerateIn) -> GenerateOut:
         candidates=[
             CandidateOut(
                 score=candidate.score,
+                factors=[
+                    FactorOut.model_validate(factor, from_attributes=True)
+                    for factor in candidate.card.factors
+                ],
+                cost=CostOut(
+                    subtotal=candidate.card.estimate.subtotal,
+                    budget=candidate.card.budget,
+                    status=candidate.card.budget_status,
+                    gaps=[
+                        PriceGapOut.model_validate(gap, from_attributes=True)
+                        for gap in candidate.card.estimate.gaps
+                    ],
+                ),
                 violations=list(candidate.violations),
                 meals=[
                     CandidateMealOut(
@@ -354,49 +370,58 @@ def generate(session: Session, payload: GenerateIn) -> GenerateOut:
 
 
 def apply(session: Session, payload: ApplyIn) -> Menu:
-    """采用一套候选：覆盖当前菜单并写入全部餐次，锁定餐保持不变。"""
-    previous = current(session)
-    locked: dict[tuple[date, str], tuple[str, list[str]]] = {}
-    if previous is not None:
-        for row in previous.meals:
-            if row.locked and row.recipe_id:
-                locked[(row.date, row.slot)] = (
-                    row.recipe_id,
-                    [side.recipe_id for side in row.sides],
-                )
-
-    menu = create(session, MenuCreateIn(start_date=payload.start_date, days=payload.days))
+    """Validate exactly what the user previewed before replacing the current week."""
     wanted = {(meal.date, meal.slot): meal for meal in payload.meals}
+    expected = {
+        (payload.start_date + timedelta(days=day), slot)
+        for day in range(payload.days)
+        for slot in SLOTS
+    }
+    if len(wanted) != len(payload.meals) or set(wanted) != expected:
+        raise ValidationError("候选餐次重复、缺失或日期不符", hint="请按当前起始日期重新生成")
 
-    for meal in menu.meals:
-        saved = locked.get((meal.date, meal.slot))
-        if saved is not None:
-            meal.recipe_id, side_ids = saved
-            meal.sides = [
-                MealSide(recipe_id=side_id, position=position)
-                for position, side_id in enumerate(side_ids, start=1)
-                if side_id != meal.recipe_id
-            ]
-            meal.locked = True
-            continue
+    previous = current(session)
+    locked = {
+        (row.date, row.slot): (row.recipe_id, *(side.recipe_id for side in row.sides))
+        for row in (previous.meals if previous else [])
+        if row.locked and row.recipe_id and (row.date, row.slot) in expected
+    }
+    context = constraint_service.build_context(session)
+    domain_meals = []
+    for key, entry in wanted.items():
+        ids = (entry.recipe_id, *entry.side_ids)
+        if key in locked and ids != locked[key]:
+            raise StateError("锁定餐次已变化", hint="重新生成候选，保留最新锁定的菜品")
+        if any(rid not in context.recipes for rid in ids):
+            raise StateError("候选中的菜谱已不可用", hint="刷新菜谱后重新生成")
+        domain_meals.append(
+            DomainMeal(
+                entry.date,
+                entry.slot,
+                entry.recipe_id,
+                locked=key in locked,
+                side_ids=tuple(entry.side_ids),
+            )
+        )
 
-        entry = wanted.get((meal.date, meal.slot))
-        if entry is None or not entry.recipe_id:
-            continue
-        meal.recipe_id = entry.recipe_id
-        meal.sides = [
-            MealSide(recipe_id=side_id, position=position)
-            for position, side_id in enumerate(entry.side_ids, start=1)
-            if side_id != entry.recipe_id
-        ]
-    session.flush()
-
-    violations = constraint_service.hard_violations(session, menu)
+    _, violations = check_hard(
+        WeeklyMenu("preview", payload.start_date, tuple(domain_meals)), context
+    )
     if violations:
         raise StateError(
             "这套菜单不满足规则，无法采用",
             hint="；".join(violations[:3]),
-            context={"violations": violations},
+            context={"violations": list(violations)},
         )
 
+    menu = create(session, MenuCreateIn(start_date=payload.start_date, days=payload.days))
+    for row in menu.meals:
+        key = row.date, row.slot
+        entry = wanted[key]
+        row.recipe_id = entry.recipe_id
+        row.locked = key in locked
+        row.sides = [
+            MealSide(recipe_id=rid, position=i) for i, rid in enumerate(entry.side_ids, start=1)
+        ]
+    session.flush()
     return menu

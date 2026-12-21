@@ -93,9 +93,17 @@ export interface CandidateMeal {
   date: string;
   slot: Slot;
   recipeId: string;
+  sideIds: string[];
 }
 
 export interface Candidate {
+  cost: {
+    subtotal: string;
+    budget: string | null;
+    status: "within" | "over" | "unknown" | "unset";
+    gaps: { name: string; reason: "missing_price" | "unknown_amount" | "unit_mismatch" | "missing_recipe" }[];
+  };
+  factors: { key: string; label: string; weight: number; score: number | null }[];
   score: number;
   violations: string[];
   meals: CandidateMeal[];

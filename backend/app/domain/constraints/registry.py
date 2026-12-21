@@ -2,7 +2,12 @@
 
 from __future__ import annotations
 
-from app.domain.constraints.base import CheckContext, ConstraintResult
+from dataclasses import dataclass
+from decimal import Decimal
+from typing import Literal
+
+from app.domain.constraints.base import CheckContext
+from app.domain.pricing import Estimate, PriceBook
 from app.domain.constraints.hard import (
     AvoidDislikedConstraint,
     NoRepeatConstraint,
@@ -20,10 +25,6 @@ def hard_constraints() -> tuple:
     return (NoRepeatConstraint(), AvoidDislikedConstraint(), TimeLimitConstraint())
 
 
-def soft_constraints() -> tuple:
-    return (BudgetConstraint(), TasteVarietyConstraint(), ReuseConstraint())
-
-
 def check_hard(menu: WeeklyMenu, context: CheckContext) -> tuple[bool, tuple[str, ...]]:
     reasons: list[str] = []
     for constraint in hard_constraints():
@@ -35,31 +36,62 @@ def check_hard(menu: WeeklyMenu, context: CheckContext) -> tuple[bool, tuple[str
     return (not unique, unique)
 
 
+@dataclass(frozen=True, slots=True)
+class Factor:
+    key: str
+    label: str
+    weight: float
+    score: int | None
+
+
+@dataclass(frozen=True, slots=True)
+class Scorecard:
+    total: int
+    factors: tuple[Factor, ...]
+    reasons: tuple[str, ...]
+    estimate: Estimate
+    budget: Decimal | None
+    budget_status: Literal["unset", "within", "over", "unknown"]
+
+
+class MenuScorer:
+    """Scoring and the user-facing explanation share the same evaluation."""
+
+    def __init__(self, context: CheckContext):
+        self.context = context
+        self.prices = PriceBook(context)
+        self.preferences = (("taste", TasteVarietyConstraint()), ("reuse", ReuseConstraint()))
+
+    def evaluate(self, menu: WeeklyMenu) -> Scorecard:
+        ctx = self.context
+        weights = ctx.settings.get("softWeights", {})
+        estimate = self.prices.estimate(menu)
+        factors: list[Factor] = []
+        notes: list[str] = []
+        status = "unset"
+        if ctx.budget is not None:
+            if estimate.subtotal > ctx.budget:
+                status = "over"
+            else:
+                status = "unknown" if estimate.gaps else "within"
+            result = BudgetConstraint().evaluate(estimate, ctx.budget)
+            weight = max(0.0, float(weights.get("budget", 1)))
+            score = None if status == "unknown" else result.score
+            factors.append(Factor("budget", "预算", weight, score))
+            if weight:
+                notes.extend(result.reasons)
+        for key, constraint in self.preferences:
+            weight = max(0.0, float(weights.get(key, 1)))
+            if weight:
+                result = constraint.check(menu, ctx)
+                factors.append(Factor(key, constraint.name, weight, result.score))
+                notes.extend(result.reasons)
+        active = [f for f in factors if f.score is not None and f.weight > 0]
+        weight_sum = sum(f.weight for f in active)
+        total = round(sum(f.score * f.weight for f in active) / weight_sum) if active else 0
+        return Scorecard(total, tuple(factors), tuple(notes), estimate, ctx.budget, status)
+
+
 def score_soft(menu: WeeklyMenu, context: CheckContext) -> tuple[int, tuple[str, ...]]:
-    """加权平均分（0–100）。未设置预算时，预算项不参与。"""
-    weights = context.settings.get("softWeights", {})
-    entries = [
-        ("budget", BudgetConstraint()),
-        ("taste", TasteVarietyConstraint()),
-        ("reuse", ReuseConstraint()),
-    ]
-
-    total_score = 0.0
-    total_weight = 0.0
-    notes: list[str] = []
-
-    for key, constraint in entries:
-        if key == "budget" and context.budget is None:
-            continue
-        weight = float(weights.get(key, 1.0))
-        if weight <= 0:
-            continue
-
-        result = constraint.check(menu, context)
-        total_score += result.score * weight
-        total_weight += weight
-        notes.extend(result.reasons)
-
-    if total_weight == 0:
-        return (0, tuple(notes))
-    return (round(total_score / total_weight), tuple(dict.fromkeys(notes)))
+    card = MenuScorer(context).evaluate(menu)
+    return card.total, card.reasons

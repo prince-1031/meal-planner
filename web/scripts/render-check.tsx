@@ -4,6 +4,23 @@ import fs from "node:fs";
 import { renderToString } from "react-dom/server";
 import { MemoryRouter } from "react-router-dom";
 import App from "../src/App";
+import CandidateScore from "../src/components/CandidateScore";
+import assert from "node:assert/strict";
+
+const incompleteQuote = renderToString(
+  <CandidateScore candidate={{
+    score: 50, meals: [], violations: [],
+    cost: {
+      subtotal: "5.00", budget: "20.00", status: "unknown",
+      gaps: [{ name: "油", reason: "missing_price" }],
+    },
+    factors: [{ key: "budget", label: "预算", weight: 1, score: null }],
+  }} />,
+);
+for (const label of ["已计价小计", "5.00", "无法确认是否超支", "未定价", "不计分"]) {
+  assert.ok(incompleteQuote.includes(label), label);
+}
+assert.ok(!incompleteQuote.includes("预算内"));
 
 const recipeA = {
   id: "r1",

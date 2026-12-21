@@ -27,7 +27,28 @@ class CandidateMealOut(CamelModel):
     side_ids: list[str] = Field(default_factory=list)
 
 
+class FactorOut(CamelModel):
+    key: str
+    label: str
+    weight: float
+    score: int | None
+
+
+class PriceGapOut(CamelModel):
+    name: str
+    reason: str
+
+
+class CostOut(CamelModel):
+    subtotal: Decimal
+    budget: Decimal | None
+    status: Literal["unset", "within", "over", "unknown"]
+    gaps: list[PriceGapOut]
+
+
 class CandidateOut(CamelModel):
+    factors: list[FactorOut]
+    cost: CostOut
     score: int
     violations: list[str]
     meals: list[CandidateMealOut]

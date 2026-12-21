@@ -9,7 +9,7 @@ from decimal import Decimal
 
 from app.domain.constraints.base import CheckContext
 from app.domain.constraints.hard import is_restricted
-from app.domain.constraints.registry import check_hard, score_soft
+from app.domain.constraints.registry import MenuScorer, Scorecard, check_hard
 from app.domain.entities import Meal, Recipe, WeeklyMenu
 from app.domain.errors import NoSolutionError, NotEnoughRecipesError
 
@@ -37,8 +37,15 @@ class GenerateOptions:
 @dataclass(frozen=True, slots=True)
 class Candidate:
     meals: tuple[Meal, ...]
-    score: int
-    violations: tuple[str, ...]
+    card: Scorecard
+
+    @property
+    def score(self) -> int:
+        return self.card.total
+
+    @property
+    def violations(self) -> tuple[str, ...]:
+        return self.card.reasons
 
 
 def _slot_list(start: date, days: int):
@@ -154,6 +161,7 @@ def generate(
     failures: dict[str, int] = {}
     results: list[Candidate] = []
 
+    scorer = MenuScorer(context)
     attempts = max(1, options.attempts) if free_slots else 1
     for _ in range(attempts):
         used: set[str] = set(locked_ids)
@@ -178,8 +186,7 @@ def generate(
                     failures[key] = failures.get(key, 0) + 1
                 continue
 
-            score, notes = score_soft(menu, context)
-            results.append(Candidate(meals=tuple(meals), score=score, violations=notes))
+            results.append(Candidate(menu.meals, scorer.evaluate(menu)))
 
     if not results:
         detail = "；".join(f"{name} 失败 {count} 次" for name, count in sorted(failures.items()))

@@ -1,67 +1,37 @@
-# 一周食单 · 后端
+# 从菜单预览到购物清单
 
-FastAPI + SQLAlchemy，提供菜谱、菜单与采购清单接口。
+[本地启动](../README.md#本地运行)后可以浏览 [FastAPI 接口文档](http://127.0.0.1:8000/docs)。下面的地址对应同一份当前菜单。试验覆盖、失效和重建流程时，请使用测试库。
 
-## 目录
+## 关掉预览，原来的菜单还在吗？
 
-```text
-app/
-  main.py        应用装配（CORS、异常、路由、启动建表与种子）
-  config.py      环境变量
-  api/           路由
-  domain/        领域模型与规则（纯 Python，可单独测试）
-  services/      用例编排
-  repositories/  数据访问
-  seed.py        示例数据
-tests/           接口与领域测试
-```
+在 [menu_service.py](app/services/menu_service.py) 里，生成、采用和确认是三次独立操作。
 
-## 环境
-
-本机已安装 Python 3.15，项目使用 `backend/.venv`（不提交仓库）。
-
-新机器第一次准备：
-
-```powershell
-py -3.15 -m venv .venv
-.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
-```
-
-> 若 `py -3.15 -m venv` 卡在 ensurepip，可改用 `--without-pip` 创建，
-> 再把系统 Python 的 `pip` 包复制进 `.venv\Lib\site-packages`。
-
-## 运行
-
-```bat
-run.cmd
-```
-
-或：
-
-```powershell
-.venv\Scripts\python.exe -m uvicorn app.main:app --reload
-```
-
-- 接口文档：<http://127.0.0.1:8000/docs>
-- 健康检查：<http://127.0.0.1:8000/api/health>
-
-## 测试
-
-```powershell
-.venv\Scripts\python.exe -m pytest
-```
-
-## 数据
-
-- 首次启动自动建表并写入示例数据（100 道菜、62 种食材、3 名成员）。
-- 重置：`.venv\Scripts\python.exe -m scripts.reset_db`
-- 查看：`.venv\Scripts\python.exe -m scripts.inspect_db`
-
-## 环境变量
-
-| 变量 | 默认值 | 说明 |
+| 操作 | 从哪里看结果 | 何时改变持久化数据 |
 | --- | --- | --- |
-| `DATABASE_URL` | `sqlite:///./mealweek.db` | 本地 SQLite；线上填 Postgres |
-| `CORS_ORIGINS` | `http://localhost:5173,...` | 允许的前端来源，逗号分隔 |
-| `APP_VERSION` | `0.1.0` | 健康检查返回的版本号 |
-| `AUTO_INIT` | `1` | 设为 0 可跳过启动时的建表与种子 |
+| `POST /api/menu/generate` | `seed`、`candidates`、得分和缺价明细 | 读取现有规则和范围内的锁定项。关闭预览即可放弃 |
+| `POST /api/menu/apply` | 采用后的 `draft` 菜单 | 先校验日期、锁定项、菜谱和硬约束，成功后才替换当前菜单 |
+| `POST /api/menu/confirm` | `confirmed` | 再检查空餐、菜数和硬约束。设置了用餐人数时，每餐至少要有「人数 + 1」道菜，未设置时至少一道 |
+| `POST /api/shopping/generate` | `listed` 和新清单 | 按份数汇总主菜和配菜的用料，替换旧清单 |
+
+这里有两种不同的「旧」。旧候选与新锁定项冲突，会被拒绝，原来的清单仍可用。已经采用的菜单又换了菜，原来的清单则会变为 `stale`，导出前要重新确认、生成。只切换锁定标记不会改变用料。
+
+## 三个数字怎么核对
+
+| 例子 | 实际计算 |
+| --- | --- |
+| 同一种米分别用了 700 g、0.7 kg | 按克相加得到 1400 g，再显示为 1.4 kg。CSV 和纯文本导出也保留小数 |
+| 两道菜分别用半个蛋 | 按相同计数单位合并为一个。0.4 个单独汇总会四舍五入为 0，当前算法没有考虑整包装采购 |
+| 同一种食材分别按个和克记录 | 两行分开，缺少单个重量就无法换算。按个计价时，按克的那行会出现在估价缺口中 |
+
+[用量汇总](app/domain/aggregator.py)按食材和单位维度分组，跳过「适量」等文字用量。[估价](app/domain/pricing.py)会保留无法计价的原因，整份候选合计后才舍入到分。估价不能直接拿采购清单上取整后的数量反推。
+
+## 调试入口
+
+在 `backend` 目录完成依赖安装后，使用当前虚拟环境执行以下命令。
+
+```sh
+python -m pytest -q tests/test_generator.py tests/test_candidate_decisions.py
+python -m pytest -q tests/test_shopping.py
+```
+
+[测试夹具](tests/conftest.py)给接口测试创建独立的 SQLite 文件。[启动逻辑](app/main.py)默认执行迁移并为新库加载示例数据。开发时默认库为 `backend/mealweek.db`，可设置 `DATABASE_URL`。设置 `AUTO_INIT=0` 会跳过自动初始化。其余变量见[配置读取](app/config.py)与[部署说明](../docs/DEPLOYMENT.md)。
